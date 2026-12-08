@@ -31,7 +31,7 @@
       font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.65;
       position: relative;
       background-color: var(--bg);
       background-image:
@@ -162,22 +162,22 @@
     .knowledge-full-list { display: flex; flex-direction: column; gap: 18px; margin-bottom: 22px; }
 
     .k-chapter-card {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 22px;
+      padding: 22px 24px;
       box-shadow: var(--shadow);
       backdrop-filter: blur(8px);
     }
 
-    .k-sub-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .k-sub-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
 
     .k-sub-list li {
-      font-size: 0.9rem; color: #334155; padding-left: 16px; position: relative;
+      font-size: 0.94rem; color: #1e293b; padding-left: 18px; position: relative;
     }
 
     .k-sub-list li::before {
-      content: "•"; position: absolute; left: 0; color: #059669; font-weight: 900;
+      content: "•"; position: absolute; left: 0; color: #059669; font-weight: 900; font-size: 1.05rem;
     }
 
     .practice-grid {
@@ -382,8 +382,11 @@
       background: rgba(255, 255, 255, 0.95); border: 1px solid #cbd5e1;
       border-radius: 14px; padding: 18px; box-shadow: var(--shadow); backdrop-filter: blur(8px);
     }
-    .theory-example { margin-top: 12px; padding: 14px; border-radius: 10px; background: #fff7ed; border-left: 4px solid #f59e0b; color: #7c2d12; font-size: 0.9rem; }
-    .theory-example strong { display: block; margin-bottom: 4px; }
+    .theory-example {
+      margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+      background: #fff7ed; border-left: 4px solid #f59e0b; color: #7c2d12; font-size: 0.92rem;
+    }
+    .theory-example strong { display: block; margin-bottom: 4px; color: #9a3412; }
 
     /* MODAL & LEADERBOARD */
     .modal-backdrop {
@@ -707,10 +710,13 @@
     const PRACTICE_SECONDS = 120 * 60;
     const MOLAR_VOLUME_DKC = 24.79; // Chuẩn 24.79 lít/mol ở 25°C, 1 bar
 
+    // =========================================================================
+    // KIẾN THỨC CHI TIẾT THEO SGK CẢ 4 KHỐI (6, 7, 8, 9)
+    // =========================================================================
     const GRADES_DATA = {
       "6": {
         title: "Khoa Học Tự Nhiên Lớp 6",
-        subtitle: "Chức năng dành riêng cho Khối 6: Học lý thuyết & Ôn tập theo từng chủ đề.",
+        subtitle: "Kiến thức trọng tâm SGK KHTN 6: Vật thể & chất, 3 thể & sự chuyển thể, Oxygen & Không khí, Hỗn hợp & tách chất.",
         topics: [
           {
             id: "g6_t1",
@@ -722,18 +728,34 @@
             examDesc: "50 câu hỏi đúng chủ đề Thể của chất & Sự chuyển thể: vật thể tự nhiên/nhân tạo, 3 thể rắn–lỏng–khí, nhiệt độ nóng chảy/sôi.",
             knowledgeSections: [
               {
-                heading: "1. Vật thể và Chất",
+                heading: "1. Vật thể và Chất (SGK KHTN 6)",
                 points: [
-                  "Vật thể tự nhiên có sẵn trong tự nhiên; vật thể nhân tạo do con người tạo ra.",
-                  "Mọi vật thể đều được tạo nên từ một hay nhiều chất."
-                ]
+                  "Vật thể tự nhiên là vật thể có sẵn trong tự nhiên (cây cối, sông suối, hòn đá, quặng thiên nhiên...).",
+                  "Vật thể nhân tạo là vật thể do con người tạo ra để phục vụ đời sống (bàn ghế, thước kẻ, xe đạp, cốc thủy tinh...).",
+                  "Vật thể vô sinh không có dấu hiệu sống; vật thể hữu sinh có các biểu hiện sống như trao đổi chất, lớn lên, sinh sản, vận động, cảm ứng.",
+                  "Chất là thành phần tạo nên vật thể. Một vật thể tự nhiên hoặc nhân tạo có thể được tạo nên từ một chất (như dây đồng nguyên chất, muối tinh) hoặc nhiều chất (như chiếc xe đạp gồm thép, cao su, nhựa...)."
+                ],
+                example: "Thân cây mía là vật thể hữu sinh trong tự nhiên; đường kính là chất tạo nên vị ngọt trong mía."
               },
               {
-                heading: "2. Ba thể của chất & Chuyển thể",
+                heading: "2. Tính chất của chất & Ba thể của chất",
                 points: [
-                  "Rắn: hình dạng và thể tích xác định; Lỏng: thể tích xác định, hình dạng theo vật chứa; Khí: dễ nén, lan tỏa.",
-                  "Nóng chảy ↔ Đông đặc; Bay hơi ↔ Ngưng tụ; Sôi xảy ra ở nhiệt độ sôi xác định."
-                ]
+                  "Mỗi chất có những tính chất vật lí đặc trưng như: thể (rắn, lỏng, khí), màu sắc, mùi, vị, tính tan trong nước, nhiệt độ nóng chảy, nhiệt độ sôi, khối lượng riêng, tính dẫn nhiệt, dẫn điện.",
+                  "Thể rắn: các hạt liên kết chặt chẽ, dao động quanh vị trí cố định → có hình dạng và thể tích xác định, khó nén.",
+                  "Thể lỏng: các hạt liên kết lỏng lẻo hơn, có thể trượt lên nhau → có thể tích xác định nhưng không có hình dạng riêng (mang hình dạng phần vật chứa), khó nén.",
+                  "Thể khí: các hạt cách xa nhau, chuyển động hỗn loạn về mọi phía → không có hình dạng và thể tích xác định, chiếm đầy thể tích vật chứa và dễ nén."
+                ],
+                example: "Nước ở dạng nước đá (rắn) có hình dạng cố định; khi chảy thành nước lỏng thì đổi theo bình chứa; khi bay hơi thành hơi nước (khí) thì dễ nén và khuếch tán."
+              },
+              {
+                heading: "3. Sự chuyển thể của chất & Nhiệt độ nóng chảy, sôi",
+                points: [
+                  "Nóng chảy là quá trình chất chuyển từ thể rắn sang thể lỏng; ngược lại là đông đặc (lỏng → rắn).",
+                  "Bay hơi là quá trình chất chuyển từ thể lỏng sang thể khí (xảy ra ở mặt thoáng và có thể cả trong lòng chất lỏng khi sôi); ngược lại là ngưng tụ (khí → lỏng).",
+                  "Mỗi chất tinh khiết nóng chảy và đông đặc ở một nhiệt độ xác định gọi là nhiệt độ nóng chảy (với nước tinh khiết ở áp suất chuẩn là 0°C).",
+                  "Sự sôi là sự bay hơi xảy ra đồng thời ở cả bề mặt và bên trong lòng chất lỏng khi đạt nhiệt độ sôi; trong suốt thời gian sôi, nhiệt độ chất lỏng không đổi (nước sôi ở 100°C ở 1 bar)."
+                ],
+                example: "Nếu chất X nóng chảy ở 40°C và sôi ở 150°C thì ở 25°C X ở thể rắn; ở 80°C X ở thể lỏng; ở 160°C X đã hóa hơi sang thể khí."
               }
             ]
           },
@@ -747,11 +769,23 @@
             examDesc: "50 câu hỏi đúng chủ đề Oxygen & Không khí: thành phần không khí (21% O2, 78% N2, 1% khí khác), sự cháy và tính chất oxygen.",
             knowledgeSections: [
               {
-                heading: "1. Thành phần không khí & Vai trò của Oxygen",
+                heading: "1. Tính chất và Vai trò của Oxygen",
                 points: [
-                  "Không khí khô gồm khoảng 78% nitrogen, 21% oxygen và 1% các khí khác (CO2, hơi nước, khí hiếm).",
-                  "Oxygen duy trì sự cháy và sự hô hấp."
-                ]
+                  "Oxygen (kí hiệu hóa học O, đơn chất khí ở điều kiện thường có công thức O2) là chất khí không màu, không mùi, không vị, ít tan trong nước và nặng hơn không khí.",
+                  "Vai trò hô hấp: mọi sinh vật (động vật, thực vật, vi sinh vật hiếu khí) đều cần oxygen để hô hấp, phân giải chất dinh dưỡng tạo năng lượng cho hoạt động sống.",
+                  "Vai trò sự cháy: oxygen duy trì sự cháy. Khi tăng nồng độ oxygen (như thổi không khí hoặc dùng oxygen tinh khiết), sự cháy diễn ra mãnh liệt hơn."
+                ],
+                example: "Đưa que đóm còn tàn đỏ vào bình chứa khí oxygen, que đóm bùng cháy sáng vì nồng độ oxygen cao hơn trong không khí."
+              },
+              {
+                heading: "2. Thành phần không khí và Bảo vệ bầu không khí",
+                points: [
+                  "Không khí là một hỗn hợp khí, trong đó thành phần thể tích xấp xỉ gồm: khoảng 78% nitrogen (N2), khoảng 21% oxygen (O2) và khoảng 1% các khí khác (carbon dioxide CO2, hơi nước, argon, khí hiếm...).",
+                  "Hơi nước và bụi trong không khí thay đổi tùy theo địa điểm, thời tiết và mức độ hoạt động của con người.",
+                  "Nguyên nhân gây ô nhiễm không khí: khí thải từ phương tiện giao thông, nhà máy nhiệt điện/công nghiệp, đốt rác thải, khói bụi nông nghiệp, cháy rừng.",
+                  "Biện pháp giảm ô nhiễm: sử dụng năng lượng sạch, trồng cây xanh, xử lí khí thải trước khi xả ra môi trường, không đốt rác bừa bãi."
+                ],
+                example: "Trong 1 000 mL không khí khô, thể tích khí oxygen xấp xỉ 21% × 1 000 = 210 mL; phần khí còn lại (chủ yếu là nitrogen và khí khác) chiếm khoảng 79% = 790 mL."
               }
             ]
           },
@@ -765,11 +799,23 @@
             examDesc: "50 câu hỏi đúng chủ đề Hỗn hợp & Tách chất: chất tinh khiết, hỗn hợp đồng nhất/không đồng nhất, lọc, cô cạn và chiết.",
             knowledgeSections: [
               {
-                heading: "1. Hỗn hợp & Các phương pháp tách chất",
+                heading: "1. Chất tinh khiết và Hỗn hợp",
                 points: [
-                  "Lọc tách chất rắn không tan khỏi chất lỏng; cô cạn tách chất rắn tan bền nhiệt.",
-                  "Chiết tách hai chất lỏng không tan, phân lớp (như dầu ăn và nước)."
-                ]
+                  "Chất tinh khiết chỉ gồm một chất duy nhất, không lẫn chất khác và có tính chất vật lí xác định (nhiệt độ nóng chảy, nhiệt độ sôi, khối lượng riêng không đổi).",
+                  "Hỗn hợp gồm hai hay nhiều chất trộn lẫn với nhau nhưng không tạo chất mới; mỗi chất vẫn giữ tính chất riêng của nó.",
+                  "Hỗn hợp đồng nhất có thành phần và tính chất giống nhau tại mọi điểm (ví dụ: dung dịch nước muối, nước đường, không khí sạch).",
+                  "Hỗn hợp không đồng nhất có thành phần không đồng đều, thường phân lớp hoặc có hạt lơ lửng: huyền phù (chất rắn lơ lửng trong chất lỏng, như nước phù sa) và nhũ tương (chất lỏng phân tán trong chất lỏng khác không tan vào nhau, như dầu ăn lắc đều trong nước)."
+                ],
+                example: "Nước cất là chất tinh khiết (sôi ở 100°C ở 1 bar); nước muối là hỗn hợp đồng nhất (dung dịch); nước bột sắn để lắng là hỗn hợp không đồng nhất."
+              },
+              {
+                heading: "2. Các phương pháp tách chất khỏi hỗn hợp",
+                points: [
+                  "Lọc: dùng phễu và giấy lọc để tách chất rắn không tan ra khỏi chất lỏng (ví dụ: tách cát hoặc bã cà phê khỏi nước).",
+                  "Cô cạn: đun nóng để làm bay hơi chất lỏng (thường là nước), thu lại chất rắn tan bền nhiệt ở dạng khô (ví dụ: thu muối ăn từ nước muối).",
+                  "Chiết: dùng phễu chiết (hoặc gạn lớp nổi) để tách hai chất lỏng không hòa tan, tách thành hai lớp có khối lượng riêng khác nhau (ví dụ: dầu ăn nổi trên nước)."
+                ],
+                example: "Hỗn hợp gồm muối ăn, cát và nước: lọc trước để lấy cát trên giấy lọc, sau đó cô cạn phần nước lọc để thu muối ăn."
               }
             ]
           }
@@ -777,7 +823,7 @@
       },
       "7": {
         title: "Khoa Học Tự Nhiên Lớp 7",
-        subtitle: "Chức năng dành riêng cho Khối 7: Học lý thuyết & Ôn tập theo từng chủ đề.",
+        subtitle: "Kiến thức trọng tâm SGK KHTN 7: Nguyên tử & nguyên tố, Bảng tuần hoàn, Phân tử – liên kết – hóa trị.",
         topics: [
           {
             id: "g7_t1",
@@ -789,11 +835,22 @@
             examDesc: "50 câu hỏi đúng chủ đề Nguyên tử & Nguyên tố hóa học: hạt proton, neutron, electron, điện tích hạt nhân Z và lớp electron.",
             knowledgeSections: [
               {
-                heading: "1. Cấu tạo nguyên tử",
+                heading: "1. Cấu tạo nguyên tử & Khối lượng nguyên tử",
                 points: [
-                  "Hạt nhân gồm proton (mang điện +1) và neutron (không mang điện); vỏ nguyên tử gồm electron (mang điện -1).",
-                  "Trong nguyên tử trung hòa: số proton = số electron = số hiệu nguyên tử Z."
-                ]
+                  "Nguyên tử cực nhỏ, trung hòa về điện, gồm hai phần chính: hạt nhân ở tâm và lớp vỏ electron chuyển động xung quanh.",
+                  "Hạt nhân gồm hạt proton (mang điện tích dương +1, khối lượng xấp xỉ 1 amu) và hạt neutron (không mang điện, khối lượng xấp xỉ 1 amu).",
+                  "Lớp vỏ gồm các hạt electron (mang điện tích âm -1, khối lượng rất nhỏ ≈ 0,00055 amu) sắp xếp thành từng lớp; lớp trong cùng chứa tối đa 2 electron, lớp thứ 2 chứa tối đa 8 electron.",
+                  "Trong nguyên tử trung hòa: số proton = số electron = số đơn vị điện tích hạt nhân (Z). Khối lượng nguyên tử xấp xỉ bằng tổng khối lượng proton và neutron (≈ số p + số n, tính theo amu)."
+                ],
+                example: "Nguyên tử Sodium (Na) có Z = 11 và 12 neutron → có 11 proton, 11 electron, 3 lớp electron (2e | 8e | 1e) và khối lượng nguyên tử ≈ 11 + 12 = 23 amu."
+              },
+              {
+                heading: "2. Nguyên tố hóa học & Kí hiệu hóa học",
+                points: [
+                  "Nguyên tố hóa học là tập hợp những nguyên tử có cùng số proton trong hạt nhân.",
+                  "Mỗi nguyên tố hóa học được biểu diễn bằng một kí hiệu hóa học gồm 1 chữ cái in hoa (như H, C, N, O, S, P) hoặc 2 chữ cái với chữ đầu in hoa và chữ sau viết thường (như He, Na, Mg, Al, Cl, Ca, Fe, Cu, Ag, Au)."
+                ],
+                example: "Dù nguyên tử Carbon-12 có 6 neutron và Carbon-14 có 8 neutron, cả hai đều có 6 proton nên đều thuộc nguyên tố carbon (C)."
               }
             ]
           },
@@ -807,11 +864,23 @@
             examDesc: "50 câu hỏi đúng chủ đề Bảng tuần hoàn: chu kì, nhóm A, kim loại, phi kim và khí hiếm.",
             knowledgeSections: [
               {
-                heading: "1. Chu kì và Nhóm trong bảng tuần hoàn",
+                heading: "1. Nguyên tắc sắp xếp, Ô nguyên tố, Chu kì và Nhóm",
                 points: [
-                  "Chu kì là dãy các nguyên tố có cùng số lớp electron.",
-                  "Nhóm A gồm các nguyên tố có cùng số electron lớp ngoài cùng."
-                ]
+                  "Các nguyên tố trong bảng tuần hoàn được sắp xếp theo chiều tăng dần của điện tích hạt nhân (số proton).",
+                  "Mỗi ô nguyên tố cho biết số hiệu nguyên tử (số proton), kí hiệu hóa học, tên nguyên tố và khối lượng nguyên tử.",
+                  "Chu kì là dãy các nguyên tố mà nguyên tử của chúng có cùng số lớp electron (số thứ tự chu kì = số lớp electron).",
+                  "Nhóm (nhóm A) gồm các nguyên tố có cùng số electron lớp ngoài cùng (với nguyên tố nhóm A, số thứ tự nhóm = số electron lớp ngoài cùng, trừ Helium có 2e nhưng thuộc nhóm VIIIA)."
+                ],
+                example: "Nguyên tố có Z = 16 có cấu hình lớp electron 2e | 8e | 6e → có 3 lớp electron (chu kì 3) và 6e lớp ngoài cùng (nhóm VIA)."
+              },
+              {
+                heading: "2. Kim loại, Phi kim và Khí hiếm trong bảng tuần hoàn",
+                points: [
+                  "Kim loại thường có 1, 2 hoặc 3 electron ở lớp ngoài cùng (như Na, Mg, Al, K, Ca, Fe, Cu...), dẫn điện và dẫn nhiệt tốt, có ánh kim.",
+                  "Phi kim thường có 5, 6 hoặc 7 electron ở lớp ngoài cùng (như N, O, F, P, S, Cl...), đa số không dẫn điện và tồn tại ở nhiều trạng thái.",
+                  "Khí hiếm (nhóm VIIIA, như He, Ne, Ar...) có lớp electron ngoài cùng bão hòa (8e, riêng He là 2e) nên rất bền và khó tham gia phản ứng hóa học."
+                ],
+                example: "Z = 12 (2e | 8e | 2e) là kim loại ở chu kì 3, nhóm IIA; Z = 17 (2e | 8e | 7e) là phi kim ở chu kì 3, nhóm VIIA."
               }
             ]
           },
@@ -825,11 +894,21 @@
             examDesc: "50 câu hỏi đúng chủ đề Liên kết hóa học & Hóa trị: liên kết ion, liên kết cộng hóa trị và quy tắc hóa trị.",
             knowledgeSections: [
               {
-                heading: "1. Liên kết hóa học & Quy tắc hóa trị",
+                heading: "1. Phân tử, Liên kết ion và Liên kết cộng hóa trị",
                 points: [
-                  "Liên kết ion hình thành do lực hút tĩnh điện giữa các ion trái dấu; liên kết cộng hóa trị do dùng chung cặp electron.",
-                  "Với hợp chất AxBy có hóa trị tương ứng a, b: x × a = y × b."
-                ]
+                  "Phân tử là hạt đại diện cho chất, gồm một số nguyên tử liên kết với nhau và thể hiện đầy đủ tính chất hóa học của chất (đơn chất thường gồm các nguyên tử cùng nguyên tố; hợp chất gồm các nguyên tử của hai hay nhiều nguyên tố khác nhau).",
+                  "Liên kết ion được tạo thành do lực hút tĩnh điện giữa các ion mang điện tích trái dấu (thường giữa kim loại điển hình nhường electron tạo cation và phi kim điển hình nhận electron tạo anion, ví dụ: NaCl, MgO).",
+                  "Liên kết cộng hóa trị được tạo thành giữa hai nguyên tử bằng một hay nhiều cặp electron dùng chung (thường giữa các nguyên tử phi kim, ví dụ: H2, Cl2, H2O, NH3, CO2)."
+                ],
+                example: "Trong phân tử H2O, nguyên tử O dùng chung cặp electron với từng nguyên tử H → liên kết cộng hóa trị; trong NaCl, ion Na+ và Cl- hút nhau bằng lực tĩnh điện → liên kết ion."
+              },
+              {
+                heading: "2. Hóa trị và Quy tắc hóa trị",
+                points: [
+                  "Hóa trị của nguyên tố (hoặc nhóm nguyên tử) biểu thị khả năng liên kết của nguyên tử nguyên tố đó với nguyên tử khác (quy ước H có hóa trị I, O có hóa trị II).",
+                  "Quy tắc hóa trị: trong hợp chất hai nguyên tố (hoặc nhóm nguyên tử) có dạng AxBy với hóa trị tương ứng là a và b, ta luôn có: a × x = b × y."
+                ],
+                example: "Hợp chất tạo bởi Al (hóa trị III) và nhóm SO4 (hóa trị II): gọi công thức là Alx(SO4)y → 3 × x = 2 × y → x = 2, y = 3 → công thức là Al2(SO4)3."
               }
             ]
           }
@@ -837,7 +916,7 @@
       },
       "8": {
         title: "Khoa Học Tự Nhiên Lớp 8",
-        subtitle: "Chức năng dành riêng cho Khối 8: Mol (24,79 lít/mol), dung dịch, acid – base – pH – oxide – muối.",
+        subtitle: "Kiến thức trọng tâm SGK KHTN 8: Phản ứng & Mol (24,79 L/mol), Dung dịch, Acid – Base – pH – Oxide – Muối.",
         topics: [
           {
             id: "g8_t1",
@@ -849,11 +928,23 @@
             examDesc: "50 câu hỏi đúng chủ đề Phản ứng & Mol: định luật bảo toàn khối lượng, n = m/M, V = 24,79 × n (lít ở đkc).",
             knowledgeSections: [
               {
-                heading: "1. Mol và Thể tích chất khí ở điều kiện chuẩn (24,79 lít)",
+                heading: "1. Phản ứng hóa học & Định luật bảo toàn khối lượng",
                 points: [
-                  "Ở điều kiện chuẩn (25°C, 1 bar), 1 mol khí bất kì chiếm thể tích 24,79 lít: V = 24,79 × n.",
-                  "Định luật bảo toàn khối lượng: tổng khối lượng chất tham gia bằng tổng khối lượng sản phẩm."
-                ]
+                  "Phản ứng hóa học là quá trình biến đổi từ chất này (chất tham gia/chất đầu) thành chất khác (sản phẩm); bản chất là sự sắp xếp lại các nguyên tử, số nguyên tử của mỗi nguyên tố được giữ nguyên.",
+                  "Dấu hiệu có phản ứng hóa học xảy ra: có sự thay đổi màu sắc, xuất hiện chất kết tủa hoặc bọt khí, tỏa nhiệt hoặc phát sáng...",
+                  "Định luật bảo toàn khối lượng: trong một phản ứng hóa học, tổng khối lượng của các chất sản phẩm bằng tổng khối lượng của các chất tham gia phản ứng (m_chất tham gia = m_sản phẩm)."
+                ],
+                example: "Đốt cháy hoàn toàn m gam kim loại Mg trong khí O2 thu được MgO: m(Mg) + m(O2) = m(MgO)."
+              },
+              {
+                heading: "2. Mol, Khối lượng mol và Thể tích mol chất khí ở đkc (24,79 lít)",
+                points: [
+                  "Mol là lượng chất có chứa 6,022 × 10²³ hạt vi mô (nguyên tử, phân tử, ion...) của chất đó (số Avogadro NA).",
+                  "Khối lượng mol M (g/mol) là khối lượng của 1 mol chất đó, có trị số bằng khối lượng nguyên tử hoặc phân tử tính theo amu (ví dụ: M(H2O) = 18 g/mol, M(CO2) = 44 g/mol).",
+                  "Công thức chuyển đổi: n = m / M (với n là số mol, m là khối lượng tính bằng gam, M là khối lượng mol tính bằng g/mol).",
+                  "Ở điều kiện chuẩn (25°C, áp suất 1 bar), 1 mol của bất kì chất khí nào đều chiếm thể tích bằng 24,79 lít: V = n × 24,79 (lít) và n = V / 24,79."
+                ],
+                example: "0,5 mol khí CO2 ở điều kiện chuẩn (25°C, 1 bar) có thể tích là: V = 0,5 × 24,79 = 12,395 lít."
               }
             ]
           },
@@ -867,11 +958,21 @@
             examDesc: "50 câu hỏi đúng chủ đề Dung dịch: độ tan S, nồng độ phần trăm C% và nồng độ mol C_M.",
             knowledgeSections: [
               {
-                heading: "1. Nồng độ phần trăm và Nồng độ mol",
+                heading: "1. Dung dịch, Chất tan, Dung môi và Độ tan (S)",
                 points: [
-                  "C% = (m_chất tan / m_dung dịch) × 100%.",
-                  "C_M = n_chất tan / V_dung dịch (mol/L)."
-                ]
+                  "Dung dịch là hỗn hợp đồng nhất của chất tan và dung môi (ví dụ: nước muối, dung dịch đường).",
+                  "Dung dịch bão hòa là dung dịch không thể hòa tan thêm chất tan ở nhiệt độ xác định; dung dịch chưa bão hòa còn có thể hòa tan thêm chất tan.",
+                  "Độ tan (S) của một chất trong nước ở một nhiệt độ xác định là số gam chất đó tan tối đa trong 100 gam nước để tạo thành dung dịch bão hòa."
+                ],
+                example: "Ở 20°C, độ tan của NaCl trong nước là khoảng 36 g/100 g H2O nghĩa là 100 g nước hòa tan tối đa 36 g NaCl để tạo dung dịch bão hòa."
+              },
+              {
+                heading: "2. Nồng độ phần trăm (C%) và Nồng độ mol (C_M)",
+                points: [
+                  "Nồng độ phần trăm (C%) cho biết số gam chất tan có trong 100 gam dung dịch: C% = (m_chất tan / m_dung dịch) × 100%, với m_dung dịch = m_chất tan + m_dung môi.",
+                  "Nồng độ mol (C_M, đơn vị mol/L hay M) cho biết số mol chất tan có trong 1 lít dung dịch: C_M = n_chất tan / V_dung dịch (V tính bằng lít)."
+                ],
+                example: "Hòa tan 10 g NaCl vào 90 g nước được 100 g dung dịch → C% = (10 / 100) × 100% = 10%."
               }
             ]
           },
@@ -885,11 +986,22 @@
             examDesc: "50 câu hỏi đúng chủ đề Acid – Base – pH – Oxide – Muối: nhận biết môi trường, phản ứng trao đổi/trung hòa và muối.",
             knowledgeSections: [
               {
-                heading: "1. Thang pH & Phân loại hợp chất",
+                heading: "1. Acid, Base và Thang pH",
                 points: [
-                  "pH < 7: môi trường acid; pH = 7: môi trường trung tính; pH > 7: môi trường base.",
-                  "Acid + Base → Muối + H2O."
-                ]
+                  "Acid là những hợp chất mà phân tử có nguyên tử hydrogen liên kết với gốc acid (ví dụ: HCl, H2SO4, HNO3, CH3COOH); làm quỳ tím chuyển sang màu đỏ.",
+                  "Base là những hợp chất mà phân tử có nguyên tử kim loại liên kết với nhóm hydroxide (-OH) (ví dụ: NaOH, KOH, Ca(OH)2, Cu(OH)2); base tan (kiềm) làm quỳ tím hóa xanh và phenolphthalein không màu hóa hồng.",
+                  "Thang pH thường dùng từ 0 đến 14 để đánh giá độ acid hoặc độ base của dung dịch: pH < 7 là môi trường acid (pH càng nhỏ tính acid càng mạnh); pH = 7 là môi trường trung tính; pH > 7 là môi trường base (pH càng lớn tính base càng mạnh)."
+                ],
+                example: "Nước chanh có pH ≈ 2–3 (môi trường acid); nước cất có pH = 7 (trung tính); dung dịch xà phòng có pH > 7 (môi trường base)."
+              },
+              {
+                heading: "2. Oxide, Muối và Phản ứng trung hòa",
+                points: [
+                  "Oxide là hợp chất của hai nguyên tố, trong đó có một nguyên tố là oxygen (gồm oxide base thường là oxide kim loại như CaO, CuO, Fe2O3 và oxide acid thường là oxide phi kim như CO2, SO2, P2O5).",
+                  "Muối là hợp chất tạo bởi cation kim loại (hoặc ion NH4+) liên kết với anion gốc acid (ví dụ: NaCl, CuSO4, CaCO3, NaNO3).",
+                  "Phản ứng trung hòa là phản ứng giữa acid và base tạo thành muối và nước: Acid + Base → Muối + H2O."
+                ],
+                example: "HCl + NaOH → NaCl + H2O; CaCO3 + 2HCl → CaCl2 + CO2↑ + H2O."
               }
             ]
           }
@@ -897,7 +1009,7 @@
       },
       "9": {
         title: "Khoa Học Tự Nhiên Lớp 9 & Ôn Thi Chuyên Hóa",
-        subtitle: "Chức năng dành riêng cho Khối 9: Lý thuyết, Ôn tập chủ đề KHTN 9 và Ôn thi Chuyên Hóa 9 → 10.",
+        subtitle: "Kiến thức trọng tâm SGK KHTN 9 & Chuyên Hóa 9 → 10: Kim loại, Alkane – Alkene, Alcohol – Acetic acid – Ester – Carbohydrate.",
         topics: [
           {
             id: "g9_t1",
@@ -911,9 +1023,21 @@
               {
                 heading: "1. Dãy hoạt động hóa học của kim loại",
                 points: [
-                  "K, Na, Ca, Mg, Al, Zn, Fe, Ni, Sn, Pb, (H), Cu, Hg, Ag, Pt, Au.",
-                  "Kim loại mạnh hơn đẩy kim loại yếu hơn ra khỏi dung dịch muối (trừ K, Na, Ca tác dụng trực tiếp với nước)."
-                ]
+                  "Dãy hoạt động hóa học của kim loại: K, Na, Ca, Mg, Al, Zn, Fe, Ni, Sn, Pb, (H), Cu, Hg, Ag, Pt, Au.",
+                  "Chiều giảm dần mức độ hoạt động hóa học đi từ trái sang phải.",
+                  "Kim loại đứng trước H có thể phản ứng với dung dịch acid loãng (như HCl, H2SO4 loãng) giải phóng khí H2 (trừ kim loại tan trong nước như K, Na, Ca tác dụng mạnh với nước trước).",
+                  "Kim loại đứng trước (trừ K, Na, Ca...) có thể đẩy kim loại đứng sau ra khỏi dung dịch muối của nó."
+                ],
+                example: "Fe + CuSO4 → FeSO4 + Cu (vì Fe đứng trước Cu trong dãy hoạt động hóa học); Ag không phản ứng với dung dịch CuSO4."
+              },
+              {
+                heading: "2. Tính chất hóa học chung của kim loại & Chuẩn khí 24,79 L",
+                points: [
+                  "Tác dụng với phi kim (như oxygen tạo oxide, chlorine tạo muối chloride).",
+                  "Tác dụng với dung dịch acid (HCl, H2SO4 loãng) tạo muối và khí H2; thể tích H2 ở đkc tính theo V(H2) = n(H2) × 24,79 (lít).",
+                  "Tác dụng với dung dịch muối tạo muối mới và kim loại mới."
+                ],
+                example: "0,2 mol Zn tác dụng hết với dung dịch HCl dư: Zn + 2HCl → ZnCl2 + H2↑ → V(H2, đkc) = 0,2 × 24,79 = 4,958 lít."
               }
             ]
           },
@@ -927,10 +1051,20 @@
             examDesc: "50 câu hỏi đúng chủ đề Alkane & Alkene: phản ứng thế, cộng Br2, trùng hợp và đốt cháy khí (24,79 L/mol).",
             knowledgeSections: [
               {
-                heading: "1. Tính chất đặc trưng của Alkane & Alkene",
+                heading: "1. Alkane (hydrocarbon no mạch hở) và Phản ứng thế",
                 points: [
-                  "Alkane (như CH4) đặc trưng bởi phản ứng thế; Alkene (như C2H4) làm mất màu dung dịch Br2 và tham gia trùng hợp."
-                ]
+                  "Alkane là hydrocarbon mạch hở chỉ chứa các liên kết đơn C–C và C–H trong phân tử; đại diện đơn giản nhất là methane (CH4, thành phần chính của khí thiên nhiên/khí biogas).",
+                  "Alkane kém hoạt động hơn alkene ở điều kiện thường, đặc trưng bởi phản ứng thế (ví dụ: CH4 + Cl2 → CH3Cl + HCl dưới ánh sáng khuếch tán) và phản ứng cháy tạo CO2 và H2O."
+                ],
+                example: "Đốt cháy hoàn toàn 1 mol CH4: CH4 + 2O2 → CO2 + 2H2O (cần 2 mol O2, tương ứng 2 × 24,79 = 49,58 lít O2 ở đkc)."
+              },
+              {
+                heading: "2. Alkene (hydrocarbon không no có 1 liên kết đôi C=C)",
+                points: [
+                  "Alkene mạch hở có một liên kết đôi C=C trong phân tử; đại diện phổ biến là ethylene (C2H4).",
+                  "Nhờ liên kết đôi C=C, alkene dễ tham gia phản ứng cộng (như cộng dung dịch bromine làm mất màu nước bromine, cộng H2, cộng nước) và phản ứng trùng hợp tạo polymer (như polyethylene – PE từ C2H4)."
+                ],
+                example: "C2H4 làm mất màu dung dịch Br2 (C2H4 + Br2 → C2H4Br2), còn CH4 không làm mất màu dung dịch Br2 ở điều kiện thường."
               }
             ]
           },
@@ -944,11 +1078,22 @@
             examDesc: "50 câu hỏi đúng chủ đề Alcohol, Acetic acid, Ester & Carbohydrate: ester hóa, tráng bạc và thủy phân.",
             knowledgeSections: [
               {
-                heading: "1. Ester hóa & Carbohydrate",
+                heading: "1. Ethylic alcohol (C2H5OH), Acetic acid (CH3COOH) và Phản ứng ester hóa",
                 points: [
-                  "CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O (xúc tác H2SO4 đặc, t°).",
-                  "Glucose tham gia phản ứng tráng bạc; saccharose thủy phân cho glucose và fructose."
-                ]
+                  "Ethylic alcohol (C2H5OH) có nhóm -OH, tan vô hạn trong nước, phản ứng với kim loại mạnh (như Na) giải phóng H2 và phản ứng cháy tỏa nhiều nhiệt.",
+                  "Acetic acid (CH3COOH) có nhóm -COOH, thể hiện tính acid yếu (làm quỳ tím hơi hồng, tác dụng với base, oxide base, muối carbonate, kim loại đứng trước H).",
+                  "Phản ứng ester hóa: CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O (đun nóng, xúc tác H2SO4 đặc) tạo ethyl acetate (CH3COOC2H5) và nước."
+                ],
+                example: "Nhỏ giấm ăn (chứa acetic acid) vào bột baking soda (NaHCO3) thấy sủi bọt khí CO2 do phản ứng giữa acid và muối carbonate."
+              },
+              {
+                heading: "2. Carbohydrate: Glucose, Saccharose, Tinh bột và Cellulose",
+                points: [
+                  "Glucose (C6H12O6) là chất rắn vị ngọt, tan tốt trong nước, có trong quả chín, mật ong và máu người; tham gia phản ứng tráng bạc (tạo Ag kim loại khi đun với dung dịch AgNO3 trong NH3).",
+                  "Saccharose (C12H22O11) có nhiều trong mía, củ cải đường, thốt nốt; không tham gia phản ứng tráng bạc trực tiếp, khi thủy phân tạo glucose và fructose.",
+                  "Tinh bột và cellulose đều là polysaccharide có công thức chung dạng (C6H10O5)n; tinh bột tạo màu xanh tím đặc trưng với dung dịch iodine."
+                ],
+                example: "1 mol glucose tráng bạc thu được tối đa 2 mol Ag; 1 mol saccharose thủy phân hoàn toàn rồi tráng bạc cho 1 mol glucose + 1 mol fructose → thu được tối đa 4 mol Ag."
               }
             ]
           }
@@ -2262,19 +2407,21 @@
           ${crumb(`KHỐI ${grade} · ${escapeHtml(topic.name)}`)}
           <section class="welcome-panel">
             <h2>${escapeHtml(topic.name)}</h2>
-            <p>Kiến thức trọng tâm theo chủ đề SGK.</p>
+            <p>Kiến thức chi tiết bám sát chương trình SGK Khoa học tự nhiên &amp; Hóa học khối ${grade}.</p>
           </section>
           <div class="knowledge-full-list">
-            ${(topic.knowledgeSections || []).map((sec, i) => `
+            ${(topic.knowledgeSections || []).map((sec) => `
               <article class="k-chapter-card">
                 <h3 style="color:#065f46;margin-bottom:12px">${escapeHtml(sec.heading)}</h3>
                 <ul class="k-sub-list">
                   ${(sec.points || []).map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
                 </ul>
-                <div class="theory-example">
-                  <strong>Ghi nhớ áp dụng</strong>
-                  ${i === 0 ? "Nắm vững khái niệm và tính chất cốt lõi của phần này trước khi làm bài trắc nghiệm." : "Với bài toán thể tích khí ở điều kiện chuẩn, luôn nhân số mol với 24,79 lít/mol."}
-                </div>
+                ${sec.example ? `
+                  <div class="theory-example">
+                    <strong>Ví dụ &amp; Ghi nhớ áp dụng</strong>
+                    ${escapeHtml(sec.example)}
+                  </div>
+                ` : ""}
               </article>
             `).join("")}
           </div>
