@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHEM MASTER 3X | Học lý thuyết và ôn tập KHTN 6–9</title>
+  <meta name="description" content="CHEM MASTER 3X – Học lý thuyết theo chủ đề SGK, ôn tập Khoa học tự nhiên khối 6–9 và ôn thi chuyên Hóa lớp 9." />
+  <style>
+    :root {
+      --bg: #f0f7ff;
+      --bg-2: #e0f2fe;
+      --panel: #ffffff;
+      --panel-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --mint: #059669;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --bad: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --custom-bg-image: url("cong-truong.jpg");
+      --bg-overlay: rgba(240, 247, 255, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      position: relative;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+        var(--custom-bg-image),
+        url("Cổng trường THCS Lý Thường Kiệt.png");
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .app { max-width: 1280px; margin: 0 auto; padding: 20px 18px 48px; }
+
+    /* TOPBAR + LOGO */
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+      background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px 20px; margin-bottom: 18px; backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    .brand-wrap { display: flex; align-items: center; gap: 14px; }
+
+    .school-logo-box {
+      width: 62px; height: 62px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      border: 2px solid #60a5fa; border-radius: 16px;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.16);
+    }
+
+    .brand h1 {
+      font-size: 1.24rem; letter-spacing: 0.02em; font-weight: 800;
+      background: linear-gradient(90deg, #0284c7, #4f46e5, #059669);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .brand p { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+
+    .hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .hud-pill {
+      background: #f1f5f9; border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px 12px; font-size: 0.84rem; color: var(--muted); font-weight: 600;
+    }
+
+    .hud-pill strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+    .hud-user-btn {
+      background: linear-gradient(135deg, #e0f2fe, #eef2ff);
+      border: 1px solid #93c5fd; color: #0369a1;
+      padding: 7px 13px; font-size: 0.85rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hud-user-btn:hover { background: #dbeafe; }
+
+    .hud-rank-btn {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 1px solid #f59e0b; color: #92400e;
+      padding: 7px 13px; font-size: 0.85rem; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hud-rank-btn:hover { filter: brightness(0.97); }
+
+    /* HERO TRANG CHỦ */
+    .home-hero {
+      min-height: 210px;
+      background: linear-gradient(110deg, rgba(255, 255, 255, 0.92), rgba(224, 242, 254, 0.84));
+      border: 1px solid #bae6fd; border-radius: 20px; padding: 24px 28px; margin-bottom: 20px;
+      position: relative; overflow: hidden; box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-left { max-width: 800px; }
+
+    .hero-tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 5px 13px; border-radius: 999px;
+      background: #dcfce7; color: #15803d; border: 1px solid #86efac;
+      margin-bottom: 10px;
+    }
+
+    .home-hero h2 { font-size: 1.5rem; margin-bottom: 8px; color: #0f172a; }
+    .home-hero p { font-size: 0.95rem; color: #334155; }
+
+    .hero-emblem-card {
+      background: rgba(255, 255, 255, 0.92); border: 1px solid #bae6fd; border-radius: 16px;
+      padding: 14px 18px; display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-emblem-text strong { display: block; font-size: 0.95rem; color: #0369a1; }
+    .hero-emblem-text span { font-size: 0.82rem; color: var(--muted); }
+
+    .guest-notice-banner {
+      background: rgba(255, 251, 235, 0.95);
+      border: 1px solid #fcd34d;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      color: #92400e;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    /* KIẾN THỨC & DANH SÁCH */
+    .knowledge-full-list { display: flex; flex-direction: column; gap: 18px; margin-bottom: 22px; }
+
+    .k-chapter-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .k-sub-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+
+    .k-sub-list li {
+      font-size: 0.94rem; color: #1e293b; padding-left: 18px; position: relative;
+    }
+
+    .k-sub-list li::before {
+      content: "•"; position: absolute; left: 0; color: #059669; font-weight: 900; font-size: 1.05rem;
+    }
+
+    .practice-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; margin-bottom: 22px;
+    }
+    @media (max-width: 480px) { .practice-grid { grid-template-columns: 1fr; } }
+
+    .practice-card {
+      background: rgba(255, 255, 255, 0.95); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 14px; box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .practice-desc { font-size: 0.89rem; color: var(--muted); }
+    .practice-status { font-size: 0.86rem; color: #0284c7; font-weight: 700; margin-top: 8px; }
+
+    .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; }
+    @media (max-width: 540px) { .topics-grid { grid-template-columns: 1fr; } }
+
+    .topic-card {
+      background: rgba(255, 255, 255, 0.95); border: 1px solid #c7d2fe; border-radius: 16px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .topic-desc { font-size: 0.88rem; color: var(--muted); }
+
+    /* BUTTONS */
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5); color: #ffffff;
+      font-weight: 700; padding: 10px 16px; font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.07); }
+
+    .btn-ghost {
+      background: rgba(241, 245, 249, 0.94); color: #1e293b; border: 1px solid #cbd5e1;
+      font-weight: 600; padding: 10px 14px; font-size: 0.86rem;
+    }
+    .btn-ghost:hover:not(:disabled) { background: #e2e8f0; }
+
+    .btn-warn {
+      background: #fef3c7; color: #b45309; border: 1px solid #fcd34d;
+      font-weight: 700; padding: 10px 14px; font-size: 0.88rem;
+    }
+
+    .btn-ok {
+      background: #dcfce7; color: #15803d; border: 1px solid #86efac;
+      font-weight: 700; padding: 10px 14px; font-size: 0.88rem;
+    }
+
+    .btn-hint {
+      background: #fef9c3; color: #854d0e; border: 1px solid #fde047;
+      font-weight: 700; padding: 7px 12px; font-size: 0.84rem;
+    }
+    .btn-hint:hover:not(:disabled) { background: #fef08a; }
+
+    /* EXAM VIEW */
+    .exam-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: rgba(255, 255, 255, 0.95); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .timer-box {
+      font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums;
+      padding: 7px 15px; border-radius: 10px;
+      background: #e0f2fe; border: 1px solid #7dd3fc; color: #0369a1;
+    }
+
+    .timer-box.paused { background: #fef3c7; border-color: #fbbf24; color: #b45309; }
+
+    .exam-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .exam-layout { display: grid; grid-template-columns: 1fr 340px; gap: 18px; align-items: start; }
+    @media (max-width: 980px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .question-card {
+      position: relative; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; min-height: 430px; box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .q-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .q-num { font-weight: 800; color: #0284c7; font-size: 1rem; }
+
+    .q-tag {
+      font-size: 0.78rem; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569;
+    }
+
+    .q-prompt { font-size: 1.03rem; font-weight: 600; color: #0f172a; margin-bottom: 18px; white-space: pre-line; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+
+    .option-btn {
+      width: 100%; text-align: left; background: #f8fafc; border: 1px solid #cbd5e1;
+      color: #0f172a; padding: 13px 16px; border-radius: 12px;
+      display: flex; align-items: flex-start; gap: 10px; font-size: 0.95rem; font-weight: 500;
+    }
+
+    .option-btn:hover:not(:disabled) { border-color: #0284c7; background: #f0f9ff; }
+    .option-btn.selected { border-color: #0284c7; background: #e0f2fe; font-weight: 600; }
+    .option-btn.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .option-btn.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .opt-key { font-weight: 800; color: #0284c7; min-width: 24px; }
+
+    .hint-box {
+      margin-bottom: 14px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-left: 4px solid #eab308;
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 0.9rem;
+      color: #713f12;
+    }
+
+    .q-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+
+    .explanation-box {
+      margin-top: 14px; background: #f0f9ff; border-left: 4px solid #0284c7;
+      border-radius: 10px; padding: 14px 16px; font-size: 0.92rem; color: #0c4a6e;
+    }
+
+    .pause-lock {
+      position: absolute; inset: 0; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border-radius: 16px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; padding: 24px; z-index: 15;
+    }
+
+    .pause-lock h3 { font-size: 1.3rem; color: #d97706; margin-bottom: 8px; }
+    .pause-lock p { color: #475569; max-width: 450px; margin-bottom: 18px; font-size: 0.94rem; }
+
+    .nav-card {
+      background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; box-shadow: var(--shadow); backdrop-filter: blur(8px);
+    }
+    .nav-card h4 { font-size: 0.98rem; margin-bottom: 6px; color: #0f172a; }
+    .nav-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+    .nav-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    .q-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; max-height: 460px; overflow-y: auto; padding-right: 2px; }
+
+    .q-nav-btn {
+      height: 28px; font-size: 0.75rem; font-weight: 700; border-radius: 6px;
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569;
+    }
+
+    .q-nav-btn.answered { background: #bae6fd; border-color: #0284c7; color: #0369a1; }
+    .q-nav-btn.current { outline: 2px solid #f59e0b; color: #0f172a; font-weight: 900; }
+    .q-nav-btn.is-ok { background: #bbf7d0; border-color: #16a34a; color: #14532d; }
+    .q-nav-btn.is-bad { background: #fecaca; border-color: #dc2626; color: #7f1d1d; }
+
+    .result-banner {
+      background: rgba(255, 255, 255, 0.97); border: 2px solid #38bdf8; border-radius: 16px;
+      padding: 20px; margin-bottom: 18px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 14px; box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .score-big { font-size: 2rem; font-weight: 900; color: #0284c7; }
+
+    .footer-note {
+      margin-top: 32px; text-align: center; font-size: 0.85rem; color: var(--muted);
+      padding: 16px; border-top: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.9); border-radius: 14px; backdrop-filter: blur(8px);
+    }
+
+    .hidden { display: none !important; }
+
+    .welcome-panel {
+      padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow); margin-bottom: 20px; text-align: center; backdrop-filter: blur(8px);
+    }
+    .welcome-panel h2 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); color: #075985; margin-bottom: 8px; }
+
+    .grade-choice-grid, .mode-choice-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 16px 0 22px;
+    }
+
+    .choice-card {
+      background: rgba(255, 255, 255, 0.95); border: 1px solid #bae6fd; border-radius: 18px;
+      padding: 22px; box-shadow: var(--shadow); text-align: left; display: flex;
+      flex-direction: column; justify-content: space-between; backdrop-filter: blur(8px);
+    }
+    .choice-card h3 { font-size: 1.18rem; color: #075985; margin-bottom: 8px; }
+    .choice-card p { color: #475569; font-size: 0.92rem; margin-bottom: 14px; }
+    .choice-card button { width: 100%; padding: 11px; background: linear-gradient(135deg, #0284c7, #4f46e5); color: white; font-weight: 800; }
+    .choice-card.special { border: 2px solid #818cf8; }
+
+    .crumb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0 18px; }
+    .crumb-row button { padding: 9px 13px; background: rgba(224, 242, 254, 0.95); color: #075985; border: 1px solid #7dd3fc; font-weight: 700; }
+    .crumb-row strong {
+      color: #0f172a; background: rgba(255, 255, 255, 0.9);
+      padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+
+    .topic-select-card {
+      background: rgba(255, 255, 255, 0.95); border: 1px solid #cbd5e1;
+      border-radius: 14px; padding: 18px; box-shadow: var(--shadow); backdrop-filter: blur(8px);
+    }
+    .theory-example {
+      margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+      background: #fff7ed; border-left: 4px solid #f59e0b; color: #7c2d12; font-size: 0.92rem;
+    }
+    .theory-example strong { display: block; margin-bottom: 4px; color: #9a3412; }
+    .beginner-guide {
+      background: rgba(255,255,255,.97); border: 2px solid #7dd3fc; border-radius: 18px;
+      padding: 22px 24px; margin: 0 0 18px; box-shadow: var(--shadow);
+    }
+    .beginner-guide h3 { color:#075985; margin-bottom:8px; font-size:1.12rem; }
+    .beginner-guide p { color:#334155; margin-bottom:10px; }
+    .beginner-guide ol { padding-left:22px; color:#1e293b; }
+    .beginner-guide li { margin:0 0 10px; padding-left:4px; }
+    .beginner-worked, .beginner-remember {
+      margin-top:13px; padding:13px 15px; border-radius:11px; font-size:.92rem;
+    }
+    .beginner-worked { background:#eff6ff; border-left:4px solid #0284c7; color:#1e3a8a; }
+    .beginner-remember { background:#ecfdf5; border-left:4px solid #059669; color:#065f46; }
+    .beginner-guide .guide-label { display:block; font-weight:800; margin-bottom:4px; }
+
+    /* MODAL & LEADERBOARD */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 100;
+    }
+
+    .modal-box {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 20px;
+      width: 100%; max-width: 460px; padding: 24px 26px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0;
+    }
+    .modal-head h3 { font-size: 1.18rem; color: #0369a1; font-weight: 800; }
+    .modal-close { background: #f1f5f9; color: #475569; width: 32px; height: 32px; border-radius: 8px; font-weight: 800; }
+
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f1f5f9; padding: 5px; border-radius: 12px; margin-bottom: 16px; }
+    .auth-tab { padding: 8px; font-size: 0.9rem; font-weight: 700; color: #475569; background: transparent; border-radius: 8px; }
+    .auth-tab.active { background: #ffffff; color: #0284c7; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .form-control {
+      width: 100%; padding: 10px 13px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #f8fafc; font-size: 0.94rem; color: #0f172a;
+    }
+    .form-control:focus { outline: none; border-color: #0284c7; background: #ffffff; }
+
+    .auth-error {
+      background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5;
+      padding: 9px 12px; border-radius: 9px; font-size: 0.85rem; font-weight: 600; margin-bottom: 12px;
+    }
+
+    .account-summary-box { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+    .account-summary-box .acc-name { font-size: 1.08rem; font-weight: 800; color: #0369a1; }
+    .account-summary-box .acc-meta { font-size: 0.85rem; color: #475569; margin-top: 2px; }
+    .account-stats-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat-mini-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; text-align: center; }
+    .stat-mini-item strong { display: block; font-size: 1.05rem; color: #0284c7; }
+    .stat-mini-item span { font-size: 0.76rem; color: #64748b; font-weight: 600; }
+
+    .leaderboard-card {
+      background: rgba(255, 255, 255, 0.95); border: 1px solid #bae6fd;
+      border-radius: 20px; padding: 22px 24px; margin: 22px 0; box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .lb-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; }
+    .lb-header h3 { font-size: 1.18rem; color: #0f172a; }
+    .lb-table-wrap { overflow-x: auto; }
+    .lb-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .lb-table th { text-align: left; padding: 10px 12px; background: #f8fafc; color: #475569; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; border-bottom: 2px solid #e2e8f0; }
+    .lb-table td { padding: 11px 12px; border-bottom: 1px solid #f1f5f9; color: #0f172a; vertical-align: middle; }
+    .lb-table tr.is-me { background: #eff6ff; font-weight: 700; }
+
+    .rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 28px; padding: 0 8px; border-radius: 8px; font-weight: 800; font-size: 0.84rem; background: #f1f5f9; color: #334155; }
+    .rank-1 { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
+    .rank-2 { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; }
+    .rank-3 { background: #ffedd5; color: #c2410c; border: 1px solid #fb923c; }
+    .me-tag { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; background: #0284c7; color: #ffffff; }
+    .streak-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: #fff7ed; border: 1px solid #fdba74; color: #c2410c; font-weight: 700; font-size: 0.82rem; }
+    .xp-pill { font-weight: 800; color: #0284c7; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <!-- LOGO SVG DÙNG CHUNG (THCS LÝ THƯỜNG KIỆT) -->
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ltkSchoolLogo" viewBox="0 0 120 120">
+      <defs>
+        <linearGradient id="ltkShieldGrad" x1="16" y1="10" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0ea5e9"/>
+          <stop offset="55%" stop-color="#2563eb"/>
+          <stop offset="100%" stop-color="#1e3a8a"/>
+        </linearGradient>
+        <linearGradient id="ltkGoldGrad" x1="30" y1="20" x2="90" y2="85" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="100%" stop-color="#f59e0b"/>
+        </linearGradient>
+      </defs>
+      <path d="M60 10L102 25V60C102 88 84 106 60 113C36 106 18 88 18 60V25L60 10Z" fill="url(#ltkShieldGrad)" stroke="#fbbf24" stroke-width="3.5"/>
+      <circle cx="60" cy="57" r="31" fill="#ffffff" stroke="url(#ltkGoldGrad)" stroke-width="3"/>
+      <path d="M60 27L63.8 35.2L72.8 36.3L66.2 42.4L67.9 51.3L60 46.8L52.1 51.3L53.8 42.4L47.2 36.3L56.2 35.2L60 27Z" fill="url(#ltkGoldGrad)"/>
+      <path d="M37 72C44 67 53 68 60 73C67 68 76 67 83 72V55C76 50 67 51 60 56C53 51 44 50 37 55V72Z" fill="#0284c7" stroke="#0369a1" stroke-width="1.5"/>
+      <line x1="60" y1="56" x2="60" y2="73" stroke="#e0f2fe" stroke-width="2"/>
+      <rect x="33" y="79" width="54" height="16" rx="8" fill="#1e3a8a"/>
+      <text x="60" y="90.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fef08a" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0.8">THCS LTK</text>
+    </symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="school-logo-box" title="Logo Trường THCS Lý Thường Kiệt">
+          <svg width="48" height="48"><use href="#ltkSchoolLogo"></use></svg>
+        </div>
+        <div class="brand">
+          <h1>CHEM MASTER 3X — KHTN 6–9 &amp; CHUYÊN HÓA 9 → 10</h1>
+          <p>Trường THCS Lý Thường Kiệt • Kiến thức SGK • Thể tích mol chuẩn 24,79 lít</p>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-pill">XP: <strong id="hudXp">0</strong></div>
+        <div class="hud-pill" title="Đạt chuỗi đúng liên tiếp >= 3 để lên bảng xếp hạng">
+          Chuỗi: <strong id="hudStreak">0</strong> <span style="font-size:0.78rem;">(Max: <strong id="hudMaxStreak">0</strong>)</span>
+        </div>
+        <div class="hud-pill">Bài nộp: <strong id="hudCompleted">0/14</strong></div>
+        <button type="button" class="hud-rank-btn" id="btnOpenLeaderboard">🏆 Bảng xếp hạng</button>
+        <button type="button" class="hud-user-btn" id="btnOpenAccount">👤 <span id="hudAccountName">Đăng nhập</span></button>
+      </div>
+    </header>
+
+    <!-- TRANG CHỦ -->
+    <section id="lobbyView">
+      <div class="home-hero">
+        <div class="hero-left">
+          <span class="hero-tag">Trang chủ • KHTN Khối 6–9 • Chuyên Hóa 9 → 10</span>
+          <h2>Chào mừng đến với CHEM MASTER 3X</h2>
+          <p>
+            Khi tạo tài khoản và chọn khối, tài khoản sẽ gắn chặt với chức năng của khối đó. Đạt <strong>chuỗi đúng ≥ 3</strong> khi đã đăng nhập để ghi danh lên <strong>Bảng xếp hạng</strong> cùng thời điểm đạt mốc!
+          </p>
+        </div>
+
+        <div class="hero-emblem-card">
+          <svg width="58" height="58"><use href="#ltkSchoolLogo"></use></svg>
+          <div class="hero-emblem-text">
+            <strong>TRƯỜNG THCS LÝ THƯỜNG KIỆT</strong>
+            <span>Tỉnh Lâm Đồng • V = 24,79 L/mol (đkc)</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="guestNoticeBanner" class="guest-notice-banner hidden">
+        <span>
+          <strong>Chế độ chưa đăng nhập:</strong> Bạn chỉ xem được phần <strong>Học lý thuyết</strong> và không tích lũy chuỗi/lên bảng xếp hạng. Hãy đăng ký hoặc đăng nhập để làm bài và lưu thành tích.
+        </span>
+        <button type="button" class="btn-primary" onclick="openAccountModal('register')">Đăng ký / Đăng nhập</button>
+      </div>
+
+      <div id="gradeContentArea"></div>
+
+      <!-- BẢNG XẾP HẠNG TRÊN TRANG CHỦ -->
+      <div id="homeLeaderboardSection"></div>
+
+      <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn-ghost" id="btnResetAllData">Xóa dữ liệu tiến độ hiện tại</button>
+      </div>
+
+      <footer class="footer-note">
+        CHEM MASTER 3X • Trường THCS Lý Thường Kiệt, tỉnh Lâm Đồng • Chuẩn thể tích khí ở đkc: 24,79 lít/mol
+      </footer>
+    </section>
+
+    <!-- PHÒNG THI / LÀM BÀI -->
+    <section id="examView" class="hidden">
+      <div class="exam-bar">
+        <div>
+          <div style="font-weight: 800; font-size: 1.04rem; color: #0f172a;" id="examTopicTitle"></div>
+          <div style="font-size: 0.83rem; color: var(--muted);" id="examSubInfo"></div>
+        </div>
+
+        <div class="timer-box" id="timerDisplay">02:00:00</div>
+
+        <div class="exam-controls">
+          <button type="button" class="btn-warn" id="btnTogglePause">Tạm dừng</button>
+          <button type="button" class="btn-ghost" id="btnRegenCurrent">Đổi số liệu mới</button>
+          <button type="button" class="btn-ok" id="btnSubmitExam">Nộp bài</button>
+          <button type="button" class="btn-ghost" id="btnBackLobby">← Về trang chủ</button>
+        </div>
+      </div>
+
+      <div id="resultBanner" class="result-banner hidden"></div>
+
+      <div class="exam-layout">
+        <div class="question-card" id="questionCard">
+          <div class="pause-lock hidden" id="pauseOverlay">
+            <h3>ĐANG TẠM DỪNG BÀI LÀM</h3>
+            <p>
+              Đồng hồ đang dừng ở thời điểm hiện tại. Bấm <strong>Tiếp tục làm</strong> để tiếp tục làm bài.
+            </p>
+            <button type="button" class="btn-ok" id="btnResumeFromOverlay">Tiếp tục làm</button>
+          </div>
+
+          <div class="q-header">
+            <span class="q-num" id="qNumber">Câu 1 / 50</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="q-tag" id="qTypeTag">Chủ đề</span>
+              <button type="button" class="btn-hint" id="btnToggleHint">💡 Gợi ý làm bài</button>
+            </div>
+          </div>
+
+          <div class="q-prompt" id="qPrompt"></div>
+          <div class="hint-box hidden" id="qHintBox"></div>
+          <div class="options-list" id="qOptions"></div>
+          <div class="explanation-box hidden" id="qExplanation"></div>
+
+          <div class="q-footer">
+            <button type="button" class="btn-ghost" id="btnPrevQ">← Câu trước</button>
+            <span style="font-size: 0.85rem; color: var(--muted); font-weight: 600;" id="qProgressText"></span>
+            <button type="button" class="btn-primary" id="btnNextQ" style="min-width: 120px;">Câu tiếp →</button>
+          </div>
+        </div>
+
+        <aside class="nav-card">
+          <h4 id="navMapTitle">Bản đồ câu hỏi</h4>
+          <div class="nav-legend">
+            <span><i class="dot" style="background: #7dd3fc;"></i>Đã chọn</span>
+            <span><i class="dot" style="outline: 2px solid #f59e0b;"></i>Đang làm</span>
+            <span><i class="dot" style="background: #86efac;"></i>Đúng</span>
+            <span><i class="dot" style="background: #fca5a5;"></i>Sai</span>
+          </div>
+          <div class="q-grid" id="qNavGrid"></div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL TÀI KHOẢN -->
+  <div id="accountModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="accountModalTitle">👤 Tài Khoản Học Tập</h3>
+        <button type="button" class="modal-close" id="btnCloseAccountModal">✕</button>
+      </div>
+
+      <div id="loggedInPanel" class="hidden">
+        <div class="account-summary-box">
+          <div class="acc-name" id="profileFullName">Học sinh</div>
+          <div class="acc-meta" id="profileUsernameClass">@username • Khối 9</div>
+          <div class="account-stats-mini">
+            <div class="stat-mini-item">
+              <strong id="profileXp">0</strong>
+              <span>Tổng XP</span>
+            </div>
+            <div class="stat-mini-item">
+              <strong id="profileMaxStreak">0</strong>
+              <span>Chuỗi cao nhất</span>
+            </div>
+            <div class="stat-mini-item">
+              <strong id="profileRank">-</strong>
+              <span>Hạng (Chuỗi ≥ 3)</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn-primary" id="btnViewLbFromProfile">🏆 Xem Bảng Xếp Hạng</button>
+          <button type="button" class="btn-warn" id="btnLogoutAccount">🚪 Đăng xuất</button>
+        </div>
+      </div>
+
+      <div id="authFormsPanel">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabLoginBtn">Đăng nhập</button>
+          <button type="button" class="auth-tab" id="tabRegisterBtn">Đăng ký mới</button>
+        </div>
+
+        <div id="authErrorBox" class="auth-error hidden"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginUsername">Tên đăng nhập</label>
+            <input type="text" id="loginUsername" class="form-control" placeholder="Nhập tên đăng nhập" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Mật khẩu</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Nhập mật khẩu" required />
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%; padding:12px;">Đăng nhập →</button>
+        </form>
+
+        <form id="registerForm" class="hidden">
+          <div class="form-group">
+            <label for="regFullName">Họ và tên</label>
+            <input type="text" id="regFullName" class="form-control" placeholder="Ví dụ: Trần Quốc Duyệt" required />
+          </div>
+          <div class="form-group">
+            <label for="regGrade">Chọn khối (tài khoản sẽ chỉ có chức năng của khối này)</label>
+            <select id="regGrade" class="form-control">
+              <option value="6">Khối 6</option>
+              <option value="7">Khối 7</option>
+              <option value="8">Khối 8</option>
+              <option value="9" selected>Khối 9 (gồm KHTN 9 &amp; Chuyên Hóa)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regClassName">Lớp của bạn</label>
+            <input type="text" id="regClassName" class="form-control" placeholder="Ví dụ: 9A4 hoặc 9A5" maxlength="10" required />
+            <small style="display:block;color:#64748b;margin-top:5px;">Nhập đúng lớp theo khối đã chọn, ví dụ khối 9 nhập 9A4.</small>
+          </div>
+          <div class="form-group">
+            <label for="regUsername">Tên đăng nhập (3–24 ký tự a-z, 0-9, _)</label>
+            <input type="text" id="regUsername" class="form-control" placeholder="Ví dụ: duyet_k9" required />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Mật khẩu (tối thiểu 4 ký tự)</label>
+            <input type="password" id="regPassword" class="form-control" placeholder="Tạo mật khẩu" required />
+          </div>
+          <button type="submit" class="btn-ok" style="width:100%; padding:12px;">✨ Tạo tài khoản theo khối đã chọn</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BẢNG XẾP HẠNG -->
+  <div id="leaderboardModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 820px;">
+      <div class="modal-head">
+        <h3>🏆 Bảng Xếp Hạng CHEM MASTER 3X (Điều kiện: Chuỗi ≥ 3)</h3>
+        <button type="button" class="modal-close" id="btnCloseLbModal">✕</button>
+      </div>
+      <div id="modalLeaderboardBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const ACCOUNTS_KEY = "CHEM_MASTER_3X_ACCOUNTS_DB_V2";
+    const CURRENT_USER_KEY = "CHEM_MASTER_3X_CURRENT_USER_V2";
+    const GUEST_STORE_KEY = "CHEM_MASTER_3X_GUEST_STORE_V2";
+
+    const SPECIAL_SECONDS = 6 * 3600;
+    const PRACTICE_SECONDS = 120 * 60;
+    const MOLAR_VOLUME_DKC = 24.79; // Chuẩn 24.79 lít/mol ở 25°C, 1 bar
+
+    // =========================================================================
+    // KIẾN THỨC CHI TIẾT THEO SGK CẢ 4 KHỐI (6, 7, 8, 9)
+    // =========================================================================
+    const GRADES_DATA = {
+      "6": {
+        title: "Khoa Học Tự Nhiên Lớp 6",
+        subtitle: "Kiến thức trọng tâm SGK KHTN 6: Vật thể & chất, 3 thể & sự chuyển thể, Oxygen & Không khí, Hỗn hợp & tách chất.",
+        topics: [
+          {
+            id: "g6_t1",
+            grade: "6",
+            name: "Chủ đề 1 (Lớp 6): Các Thể Của Chất & Sự Chuyển Thể",
+            badge: "50 Câu • 120 Phút",
+            count: 50,
+            duration: PRACTICE_SECONDS,
+            examDesc: "50 câu hỏi đúng chủ đề Thể của chất & Sự chuyển thể: vật thể tự nhiên/nhân tạo, 3 thể rắn–lỏng–khí, nhiệt độ nóng chảy/sôi.",
+            knowledgeSections: [
+              {
+                heading: "1. Vật thể và Chất (SGK KHTN 6)",
+                points: [
+                  "Vật thể tự nhiên là vật thể có sẵn trong tự nhiên (cây cối, sông suối, hòn đá, quặng thiên nhiên...).",
+                  "Vật thể nhân tạo là vật thể do con người tạo ra để phục vụ đời sống (bàn ghế, thước kẻ, xe đạp, cốc thủy tinh...).",
+                  "Vật thể vô sinh không có dấu hiệu sống; vật thể hữu sinh có các biểu hiện sống như trao đổi chất, lớn lên, sinh sản, vận động, cảm ứng.",
+                  "Chất là thành phần tạo nên vật thể. Một vật thể tự nhiên hoặc nhân tạo có thể được tạo nên từ một chất (như dây đồng nguyên chất, muối tinh) hoặc nhiều chất (như chiếc xe đạp gồm thép, cao su, nhựa...)."
+                ],
+                example: "Thân cây mía là vật thể hữu sinh trong tự nhiên; đường kính là chất tạo nên vị ngọt trong mía."
+              },
+              {
+                heading: "2. Tính chất của chất & Ba thể của chất",
+                points: [
+                  "Mỗi chất có những tính chất vật lí đặc trưng như: thể (rắn, lỏng, khí), màu sắc, mùi, vị, tính tan trong nước, nhiệt độ nóng chảy, nhiệt độ sôi, khối lượng riêng, tính dẫn nhiệt, dẫn điện.",
+                  "Thể rắn: các hạt liên kết chặt chẽ, dao động quanh vị trí cố định → có hình dạng và thể tích xác định, khó nén.",
+                  "Thể lỏng: các hạt liên kết lỏng lẻo hơn, có thể trượt lên nhau → có thể tích xác định nhưng không có hình dạng riêng (mang hình dạng phần vật chứa), khó nén.",
+                  "Thể khí: các hạt cách xa nhau, chuyển động hỗn loạn về mọi phía → không có hình dạng và thể tích xác định, chiếm đầy thể tích vật chứa và dễ nén."
+                ],
+                example: "Nước ở dạng nước đá (rắn) có hình dạng cố định; khi chảy thành nước lỏng thì đổi theo bình chứa; khi bay hơi thành hơi nước (khí) thì dễ nén và khuếch tán."
+              },
+              {
+                heading: "3. Sự chuyển thể của chất & Nhiệt độ nóng chảy, sôi",
+                points: [
+                  "Nóng chảy là quá trình chất chuyển từ thể rắn sang thể lỏng; ngược lại là đông đặc (lỏng → rắn).",
+                  "Bay hơi là quá trình chất chuyển từ thể lỏng sang thể khí (xảy ra ở mặt thoáng và có thể cả trong lòng chất lỏng khi sôi); ngược lại là ngưng tụ (khí → lỏng).",
+                  "Mỗi chất tinh khiết nóng chảy và đông đặc ở một nhiệt độ xác định gọi là nhiệt độ nóng chảy (với nước tinh khiết ở áp suất chuẩn là 0°C).",
+                  "Sự sôi là sự bay hơi xảy ra đồng thời ở cả bề mặt và bên trong lòng chất lỏng khi đạt nhiệt độ sôi; trong suốt thời gian sôi, nhiệt độ chất lỏng không đổi (nước sôi ở 100°C ở 1 bar)."
+                ],
+                example: "Nếu chất X nóng chảy ở 40°C và sôi ở 150°C thì ở 25°C X ở thể rắn; ở 80°C X ở thể lỏng; ở 160°C X đã hóa hơi sang thể khí."
+              }
+            ]
+          },
+          {
+            id: "g6_t2",
+            grade: "6",
+            name: "Chủ đề 2 (Lớp 6): Oxygen & Không Khí",
+            badge: "50 Câu • 120 Phút",
+            count: 50,
+            duration: PRACTICE_SECONDS,
+            examDesc: "50 câu hỏi đúng chủ đề Oxygen & Không khí: thành phần không khí (21% O2, 78% N2, 1% khí khác), sự cháy và tính chất oxygen.",
+            knowledgeSections: [
+              {
+                heading: "1. Tính chất và Vai trò của Oxygen",
+                points: [
+                  "Oxygen (kí hiệu hóa học O, đơn chất khí ở điều kiện thường có công thức O2) là chất khí không màu, không mùi, không vị, ít tan trong nước và nặng hơn không khí.",
+                  "Vai trò hô hấp: mọi sinh vật (động vật, thực vật, vi sinh vật hiếu khí) đều cần oxygen để hô hấp, phân giải chất dinh dưỡng tạo năng lượng cho hoạt động sống.",
+                  "Vai trò sự cháy: oxygen duy trì sự cháy. Khi tăng nồng độ oxygen (như thổi không khí hoặc dùng oxygen tinh khiết), sự cháy diễn ra mãnh liệt hơn."
+                ],
+                example: "Đưa que đóm còn tàn đỏ vào bình chứa khí oxygen, que đóm bùng cháy sáng vì nồng độ oxygen cao hơn trong không khí."
+              },
+              {
+                heading: "2. Thành phần không khí và Bảo vệ bầu không khí",
+                points: [
+                  "Không khí là một hỗn hợp khí, trong đó thành phần thể tích xấp xỉ gồm: khoảng 78% nitrogen (N2), khoảng 21% oxygen (O2) và khoảng 1% các khí khác (carbon dioxide CO2, hơi nước, argon, khí hiếm...).",
+                  "Hơi nước và bụi trong không khí thay đổi tùy theo địa điểm, thời tiết và mức độ hoạt động của con người.",
+                  "Nguyên nhân gây ô nhiễm không khí: khí thải từ phương tiện giao thông, nhà máy nhiệt điện/công nghiệp, đốt rác thải, khói bụi nông nghiệp, cháy rừng.",
+                  "Biện pháp giảm ô nhiễm: sử dụng năng lượng sạch, trồng cây xanh, xử lí khí thải trước khi xả ra môi trường, không đốt rác bừa bãi."
+                ],
+                example: "Trong 1 000 mL không khí khô, thể tích khí oxygen xấp xỉ 21% × 1 000 = 210 mL; phần khí còn lại (chủ yếu là nitrogen và khí khác) chiếm khoảng 79% = 790 mL."
+              }
+            ]
+          },
+          {
+            id: "g6_t3",
+            grade: "6",
+            name: "Chủ đề 3 (Lớp 6): Chất Tinh Khiết, Hỗn Hợp & Tách Chất",
+            badge: "50 Câu • 120 Phút",
+            count: 50,
+            duration: PRACTICE_SECONDS,
+            examDesc: "50 câu hỏi đúng chủ đề Hỗn hợp & Tách chất: chất tinh khiết, hỗn hợp đồng nhất/không đồng nhất, lọc, cô cạn và chiết.",
+            knowledgeSections: [
+              {
+                heading: "1. Chất tinh khiết và Hỗn hợp",
+                points: [
+                  "Chất tinh khiết chỉ gồm một chất duy nhất, không lẫn chất khác và có tính chất vật lí xác định (nhiệt độ nóng chảy, nhiệt độ sôi, khối lượng riêng không đổi).",
+                  "Hỗn hợp gồm hai hay nhiều chất trộn lẫn với nhau nhưng không tạo chất mới; mỗi chất vẫn giữ tính chất riêng của nó.",
+                  "Hỗn hợp đồng nhất có thành phần và tính chất giống nhau tại mọi điểm (ví dụ: dung dịch nước muối, nước đường, không khí sạch).",
+                  "Hỗn hợp không đồng nhất có thành phần không đồng đều, thường phân lớp hoặc có hạt lơ lửng: huyền phù (chất rắn lơ lửng trong chất lỏng, như nước phù sa) và nhũ tương (chất lỏng phân tán trong chất lỏng khác không tan vào nhau, như dầu ăn lắc đều trong nước)."
+                ],
+                example: "Nước cất là chất tinh khiết (sôi ở 100°C ở 1 bar); nước muối là hỗn hợp đồng nhất (dung dịch); nước bột sắn để lắng là hỗn hợp không đồng nhất."
+              },
+              {
+                heading: "2. Các phương pháp tách chất khỏi hỗn hợp",
+                points: [
+                  "Lọc: dùng phễu và giấy lọc để tách chất rắn không tan ra khỏi chất lỏng (ví dụ: tách cát hoặc bã cà phê khỏi nước).",
+                  "Cô cạn: đun nóng để làm bay hơi chất lỏng (thường là nước), thu lại chất rắn tan bền nhiệt ở dạng khô (ví dụ: thu muối ăn từ nước muối).",
+                  "Chiết: dùng phễu chiết (hoặc gạn lớp nổi) để tách hai chất lỏng không hòa tan, tách thành hai lớp có khối lượng riêng khác nhau (ví dụ: dầu ăn nổi trên nước)."
+                ],
+                example: "Hỗn hợp gồm muối ăn, cát và nước: lọc trước để lấy cát trên giấy lọc, sau đó cô cạn phần nước lọc để thu muối ăn."
+              }
+            ]
+          }
+        ]
+      },
+      "7": {
+        title: "Khoa Học Tự Nhiên Lớp 7",
+        subtitle: "Kiến thức trọng tâm SGK KHTN 7: Nguyên tử & nguyên tố, Bảng tuần hoàn, Phân tử – liên kết – hóa trị.",
+        topics: [
+          {
+            id: "g7_t1",
+            grade: "7",
+            name: "Chủ đề 1 (Lớp 7): Nguyên Tử & Nguyên Tố Hóa Học",
+            badge: "50 Câu • 120 Phút",
+            count: 50,
+            duration: PRACTICE_SECONDS,
+            examDesc: "50 câu hỏi đúng chủ đề Nguyên tử & Nguyên tố hóa học: hạt proton, neutron, electron, điện tích hạt nhân Z và lớp electron.",
+            knowledgeSections: [
+              {
+                heading: "1. Cấu tạo nguyên tử & Khối lượng nguyên tử",
+                points: [
+                  "Nguyên tử cực nhỏ, trung hòa về điện, gồm hai phần chính: hạt nhân ở tâm và lớp vỏ electron chuyển động xung quanh.",
+                  "Hạt nhân gồm hạt proton (mang điện tích dương +1, khối lượng xấp xỉ 1 amu) và hạt neutron (không mang điện, khối lượng xấp xỉ 1 amu).",
+                  "Lớp vỏ gồm các hạt electron (mang điện tích âm -1, khối lượng rất nhỏ ≈ 0,00055 amu) sắp xếp thành từng lớp; lớp trong cùng chứa tối đa 2 electron, lớp thứ 2 chứa tối đa 8 electron.",
+                  "Trong nguyên tử trung hòa: số proton = số electron = số đơn vị điện tích hạt nhân (Z). Khối lượng nguyên tử xấp xỉ bằng tổng khối lượng proton và neutron (≈ số p + số n, tính theo amu)."
+                ],
+                example: "Nguyên tử Sodium (Na) có Z = 11 và 12 neutron → có 11 proton, 11 electron, 3 lớp electron (2e | 8e | 1e) và khối lượng nguyên tử ≈ 11 + 12 = 23 amu."
+              },
+              {
+                heading: "2. Nguyên tố hóa học & Kí hiệu hóa học",
+                points: [
+                  "Nguyên tố hóa học là tập hợp những nguyên tử có cùng số proton trong hạt nhân.",
+                  "Mỗi nguyên tố hóa học được biểu diễn bằng một kí hiệu hóa học gồm 1 chữ cái in hoa (như H, C, N, O, S, P) hoặc 2 chữ cái với chữ đầu in hoa và chữ sau viết thường (như He, Na, Mg, Al, Cl, Ca, Fe, Cu, Ag, Au)."
+                ],
+                example: "Dù nguyên tử Carbon-12 có 6 neutron và Carbon-14 có 8 neutron, cả hai đều có 6 proton nên đều thuộc nguyên tố carbon (C)."
+              }
+            ]
+          },
+          {
+            id: "g7_t2",
+            grade: "7",
+            name: "Chủ đề 2 (Lớp 7): Bảng Tuần Hoàn Các Nguyên Tố Hóa Học",
+            badge: "50 Câu • 120 Phút",
+            count: 50,
+            duration: PRACTICE_SECONDS,
+            examDesc: "50 câu hỏi đúng chủ đề Bảng tuần hoàn: chu kì, nhóm A, kim loại, phi kim và khí hiếm.",
+            knowledgeSections: [
+              {
+                heading: "1. Nguyên tắc sắp xếp, Ô nguyên tố, Chu kì và Nhóm",
+                points: [
+                  "Các nguyên tố trong bảng tuần hoàn được sắp xếp theo chiều tăng dần của điện tích hạt nhân (số proton).",
+                  "Mỗi ô nguyên tố cho biết số hiệu nguyên tử (số proton), kí hiệu hóa học, tên nguyên tố và khối lượng nguyên tử.",
+                  "Chu kì là dãy các nguyên tố mà nguyên tử của chúng có cùng số lớp electron (số thứ tự chu kì = số lớp electron).",
+                  "Nhóm (nhóm A) gồm các nguyên tố có cùng số electron lớp ngoài cùng (với nguyên tố nhóm A, số thứ tự nhóm = số electron lớp ngoài cùng, trừ Helium có 2e nhưng thuộc nhóm VIIIA)."
+                ],
+                example: "Nguyên tố có Z = 16 có cấu hình lớp electron 2e | 8e | 6e → có 3 lớp electron (chu kì 3) và 6e lớp ngoài cùng (nhóm VIA)."
+              },
+              {
+                heading: "2. Kim loại, Phi kim và Khí hiếm trong bảng tuần hoàn",
+                points: [
+                  "Kim loại thường có 1, 2 hoặc 3 electron ở lớp ngoài cùng (như Na, Mg, Al, K, Ca, Fe, Cu...), dẫn điện và dẫn nhiệt tốt, có ánh kim.",
+                  "Phi kim thường có 5, 6 hoặc 7 electron ở lớp ngoài cùng (như N, O, F, P, S, Cl...), đa số không dẫn điện và tồn tại ở nhiều trạng thái.",
+                  "Khí hiếm (nhóm VIIIA, như He, Ne, Ar...) có lớp electron ngoài cùng bão hòa (8e, riêng He là 2e) nên rất bền và khó tham gia phản ứng hóa học."
+                ],
+                example: "Z = 12 (2e | 8e | 2e) là kim loại ở chu kì 3, nhóm IIA; Z = 17 (2e | 8e | 7e) là phi kim ở chu kì 3, nhóm VIIA."
+              }
+            ]
+          },
+          {
+            id: "g7_t3",
+            grade: "7",
+            name: "Chủ đề 3 (Lớp 7): Phân Tử, Liên Kết Hóa Học & Hóa Trị",
+            badge: "50 Câu • 120 Phút",
+            count: 50,
+            duration: PRACTICE_SECONDS,
+            examDesc: "50 câu hỏi đúng chủ đề Liên kết hóa học & Hóa trị: liên kết ion, liên kết cộng hóa trị và quy tắc hóa trị.",
+            knowledgeSections: [
+              {
+                heading: "1. Phân tử, Liên kết ion và Liên kết cộng hóa trị",
+                points: [
+                  "Phân tử là hạt đại diện cho chất, gồm một số nguyên tử liên kết với nhau và thể hiện đầy đủ tính chất hóa học của chất (đơn chất thường gồm các nguyên tử cùng nguyên tố; hợp chất gồm các nguyên tử của hai hay nhiều nguyên tố khác nhau).",
+                  "Liên kết ion được tạo thành do lực hút tĩnh điện giữa các ion mang điện tích trái dấu (thường giữa kim loại điển hình nhường electron tạo cation và phi kim điển hình nhận electron tạo anion, ví dụ: NaCl, MgO).",
+                  "Liên kết cộng hóa trị được tạo thành giữa hai nguyên tử bằng một hay nhiều cặp electron dùng chung (thường giữa các nguyên tử phi kim, ví dụ: H2, Cl2, H2O, NH3, CO2)."
+                ],
+                example: "Trong phân tử H2O, nguyên tử O dùng chung cặp electron với từng nguyên tử H → liên kết cộng hóa trị; trong NaCl, ion Na+ và Cl- hút nhau bằng lực tĩnh điện → liên kết ion."
+              },
+              {
+                heading: "2. Hóa trị và Quy tắc hóa trị",
+                points: [
+                  "Hóa trị của nguyên tố (hoặc nhóm nguyên tử) biểu thị khả năng liên kết của nguyên tử nguyên tố đó với nguyên tử khác (quy ước H có hóa trị I, O có hóa trị II).",
+                  "Quy tắc hóa trị: trong hợp chất hai nguyên tố (hoặc nhóm nguyên tử) có dạng AxBy với hóa trị tương ứng là a và b, ta luôn có: a × x = b × y."
+                ],
+                example: "Hợp chất tạo bởi Al (hóa trị III) và nhóm SO4 (hóa trị II): gọi công thức là Alx(SO4)y → 3 × x = 2 × y → x = 2, y = 3 → công thức là Al2(SO4)3."
+              }
+            ]
+          }
+        ]
+      },
+      "8": {
+        title: "Khoa Học Tự Nhiên Lớp 8",
+        subtitle: "Kiến thức trọng tâm SGK KHTN 8: Phản ứng & Mol (24,79 L/mol), Dung dịch, Acid – Base – pH – Oxide – Muối.",
+        topics: [
+          {
+            id: "g8_t1",
+            grade: "8",
+            name: "Chủ đề 1 (Lớp 8): Phản Ứng Hóa Học, Mol & Thể Tích Khí (24,79 L)",
+            badge: "50 Câu • 120 Phút",
+            count: 50,
+            duration: PRACTICE_SECONDS,
+            examDesc: "50 câu hỏi đúng chủ đề Phản ứng & Mol: định luật bảo toàn khối lượng, n = m/M, V = 24,79 × n (lít ở đkc).",
+            knowledgeSections: [
+              {
+                heading: "1. Phản ứng hóa học & Định luật bảo toàn khối lượng",
+                points: [
+                  "Phản ứng hóa học là quá trình biến đổi từ chất này (chất tham gia/chất đầu) thành chất khác (sản phẩm); bản chất là sự sắp xếp lại các nguyên tử, số nguyên tử của mỗi nguyên tố được giữ nguyên.",
+                  "Dấu hiệu có phản ứng hóa học xảy ra: có sự thay đổi màu sắc, xuất hiện chất kết tủa hoặc bọt khí, tỏa nhiệt hoặc phát sáng...",
+                  "Định luật bảo toàn khối lượng: trong một phản ứng hóa học, tổng khối lượng của các chất sản phẩm bằng tổng khối lượng của các chất tham gia phản ứng (m_chất tham gia = m_sản phẩm)."
+                ],
+                example: "Đốt cháy hoàn toàn m gam kim loại Mg trong khí O2 thu được MgO: m(Mg) + m(O2) = m(MgO)."
+              },
+              {
+                heading: "2. Mol, Khối lượng mol và Thể tích mol chất khí ở đkc (24,79 lít)",
+                points: [
+                  "Mol là lượng chất có chứa 6,022 × 10²³ hạt vi mô (nguyên tử, phân tử, ion...) của chất đó (số Avogadro NA).",
+                  "Khối lượng mol M (g/mol) là khối lượng của 1 mol chất đó, có trị số bằng khối lượng nguyên tử hoặc phân tử tính theo amu (ví dụ: M(H2O) = 18 g/mol, M(CO2) = 44 g/mol).",
+                  "Công thức chuyển đổi: n = m / M (với n là số mol, m là khối lượng tính bằng gam, M là khối lượng mol tính bằng g/mol).",
+                  "Ở điều kiện chuẩn (25°C, áp suất 1 bar), 1 mol của bất kì chất khí nào đều chiếm thể tích bằng 24,79 lít: V = n × 24,79 (lít) và n = V / 24,79."
+                ],
+                example: "0,5 mol khí CO2 ở điều kiện chuẩn (25°C, 1 bar) có thể tích là: V = 0,5 × 24,79 = 12,395 lít."
+              }
+            ]
+          },
+          {
+            id: "g8_t2",
+            grade: "8",
+            name: "Chủ đề 2 (Lớp 8): Dung Dịch, Độ Tan & Nồng Độ Dung Dịch",
+            badge: "50 Câu • 120 Phút",
+            count: 50,
+            duration: PRACTICE_SECONDS,
+            examDesc: "50 câu hỏi đúng chủ đề Dung dịch: độ tan S, nồng độ phần trăm C% và nồng độ mol C_M.",
+            knowledgeSections: [
+              {
+                heading: "1. Dung dịch, Chất tan, Dung môi và Độ tan (S)",
+                points: [
+                  "Dung dịch là hỗn hợp đồng nhất của chất tan và dung môi (ví dụ: nước muối, dung dịch đường).",
+                  "Dung dịch bão hòa là dung dịch không thể hòa tan thêm chất tan ở nhiệt độ xác định; dung dịch chưa bão hòa còn có thể hòa tan thêm chất tan.",
+                  "Độ tan (S) của một chất trong nước ở một nhiệt độ xác định là số gam chất đó tan tối đa trong 100 gam nước để tạo thành dung dịch bão hòa."
+                ],
+                example: "Ở 20°C, độ tan của NaCl trong nước là khoảng 36 g/100 g H2O nghĩa là 100 g nước hòa tan tối đa 36 g NaCl để tạo dung dịch bão hòa."
+              },
+              {
+                heading: "2. Nồng độ phần trăm (C%) và Nồng độ mol (C_M)",
+                points: [
+                  "Nồng độ phần trăm (C%) cho biết số gam chất tan có trong 100 gam dung dịch: C% = (m_chất tan / m_dung dịch) × 100%, với m_dung dịch = m_chất tan + m_dung môi.",
+                  "Nồng độ mol (C_M, đơn vị mol/L hay M) cho biết số mol chất tan có trong 1 lít dung dịch: C_M = n_chất tan / V_dung dịch (V tính bằng lít)."
+                ],
+                example: "Hòa tan 10 g NaCl vào 90 g nước được 100 g dung dịch → C% = (10 / 100) × 100% = 10%."
+              }
+            ]
+          },
+          {
+            id: "g8_t3",
+            grade: "8",
+            name: "Chủ đề 3 (Lớp 8): Acid, Base, Thang pH, Oxide & Muối",
+            badge: "50 Câu • 120 Phút",
+            count: 50,
+            duration: PRACTICE_SECONDS,
+            examDesc: "50 câu hỏi đúng chủ đề Acid – Base – pH – Oxide – Muối: nhận biết môi trường, phản ứng trao đổi/trung hòa và muối.",
+            knowledgeSections: [
+              {
+                heading: "1. Acid, Base và Thang pH",
+                points: [
+                  "Acid là những hợp chất mà phân tử có nguyên tử hydrogen liên kết với gốc acid (ví dụ: HCl, H2SO4, HNO3, CH3COOH); làm quỳ tím chuyển sang màu đỏ.",
+                  "Base là những hợp chất mà phân tử có nguyên tử kim loại liên kết với nhóm hydroxide (-OH) (ví dụ: NaOH, KOH, Ca(OH)2, Cu(OH)2); base tan (kiềm) làm quỳ tím hóa xanh và phenolphthalein không màu hóa hồng.",
+                  "Thang pH thường dùng từ 0 đến 14 để đánh giá độ acid hoặc độ base của dung dịch: pH < 7 là môi trường acid (pH càng nhỏ tính acid càng mạnh); pH = 7 là môi trường trung tính; pH > 7 là môi trường base (pH càng lớn tính base càng mạnh)."
+                ],
+                example: "Nước chanh có pH ≈ 2–3 (môi trường acid); nước cất có pH = 7 (trung tính); dung dịch xà phòng có pH > 7 (môi trường base)."
+              },
+              {
+                heading: "2. Oxide, Muối và Phản ứng trung hòa",
+                points: [
+                  "Oxide là hợp chất của hai nguyên tố, trong đó có một nguyên tố là oxygen (gồm oxide base thường là oxide kim loại như CaO, CuO, Fe2O3 và oxide acid thường là oxide phi kim như CO2, SO2, P2O5).",
+                  "Muối là hợp chất tạo bởi cation kim loại (hoặc ion NH4+) liên kết với anion gốc acid (ví dụ: NaCl, CuSO4, CaCO3, NaNO3).",
+                  "Phản ứng trung hòa là phản ứng giữa acid và base tạo thành muối và nước: Acid + Base → Muối + H2O."
+                ],
+                example: "HCl + NaOH → NaCl + H2O; CaCO3 + 2HCl → CaCl2 + CO2↑ + H2O."
+              }
+            ]
+          }
+        ]
+      },
+      "9": {
+        title: "Khoa Học Tự Nhiên Lớp 9 & Ôn Thi Chuyên Hóa",
+        subtitle: "Kiến thức trọng tâm SGK KHTN 9 & Chuyên Hóa 9 → 10: Kim loại, Alkane – Alkene, Alcohol – Acetic acid – Ester – Carbohydrate.",
+        topics: [
+          {
+            id: "g9_t1",
+            grade: "9",
+            name: "Chủ đề 1 (Lớp 9): Kim Loại & Dãy Hoạt Động Hóa Học",
+            badge: "50 Câu • 120 Phút",
+            count: 50,
+            duration: PRACTICE_SECONDS,
+            examDesc: "50 câu hỏi đúng chủ đề Kim loại: dãy hoạt động hóa học, phản ứng đẩy kim loại, tăng/giảm khối lượng thanh kim loại.",
+            knowledgeSections: [
+              {
+                heading: "1. Dãy hoạt động hóa học của kim loại",
+                points: [
+                  "Dãy hoạt động hóa học của kim loại: K, Na, Ca, Mg, Al, Zn, Fe, Ni, Sn, Pb, (H), Cu, Hg, Ag, Pt, Au.",
+                  "Chiều giảm dần mức độ hoạt động hóa học đi từ trái sang phải.",
+                  "Kim loại đứng trước H có thể phản ứng với dung dịch acid loãng (như HCl, H2SO4 loãng) giải phóng khí H2 (trừ kim loại tan trong nước như K, Na, Ca tác dụng mạnh với nước trước).",
+                  "Kim loại đứng trước (trừ K, Na, Ca...) có thể đẩy kim loại đứng sau ra khỏi dung dịch muối của nó."
+                ],
+                example: "Fe + CuSO4 → FeSO4 + Cu (vì Fe đứng trước Cu trong dãy hoạt động hóa học); Ag không phản ứng với dung dịch CuSO4."
+              },
+              {
+                heading: "2. Tính chất hóa học chung của kim loại & Chuẩn khí 24,79 L",
+                points: [
+                  "Tác dụng với phi kim (như oxygen tạo oxide, chlorine tạo muối chloride).",
+                  "Tác dụng với dung dịch acid (HCl, H2SO4 loãng) tạo muối và khí H2; thể tích H2 ở đkc tính theo V(H2) = n(H2) × 24,79 (lít).",
+                  "Tác dụng với dung dịch muối tạo muối mới và kim loại mới."
+                ],
+                example: "0,2 mol Zn tác dụng hết với dung dịch HCl dư: Zn + 2HCl → ZnCl2 + H2↑ → V(H2, đkc) = 0,2 × 24,79 = 4,958 lít."
+              }
+            ]
+          },
+          {
+            id: "g9_t2",
+            grade: "9",
+            name: "Chủ đề 2 (Lớp 9): Alkane, Alkene & Nguồn Nhiên Liệu",
+            badge: "50 Câu • 120 Phút",
+            count: 50,
+            duration: PRACTICE_SECONDS,
+            examDesc: "50 câu hỏi đúng chủ đề Alkane & Alkene: phản ứng thế, cộng Br2, trùng hợp và đốt cháy khí (24,79 L/mol).",
+            knowledgeSections: [
+              {
+                heading: "1. Alkane (hydrocarbon no mạch hở) và Phản ứng thế",
+                points: [
+                  "Alkane là hydrocarbon mạch hở chỉ chứa các liên kết đơn C–C và C–H trong phân tử; đại diện đơn giản nhất là methane (CH4, thành phần chính của khí thiên nhiên/khí biogas).",
+                  "Alkane kém hoạt động hơn alkene ở điều kiện thường, đặc trưng bởi phản ứng thế (ví dụ: CH4 + Cl2 → CH3Cl + HCl dưới ánh sáng khuếch tán) và phản ứng cháy tạo CO2 và H2O."
+                ],
+                example: "Đốt cháy hoàn toàn 1 mol CH4: CH4 + 2O2 → CO2 + 2H2O (cần 2 mol O2, tương ứng 2 × 24,79 = 49,58 lít O2 ở đkc)."
+              },
+              {
+                heading: "2. Alkene (hydrocarbon không no có 1 liên kết đôi C=C)",
+                points: [
+                  "Alkene mạch hở có một liên kết đôi C=C trong phân tử; đại diện phổ biến là ethylene (C2H4).",
+                  "Nhờ liên kết đôi C=C, alkene dễ tham gia phản ứng cộng (như cộng dung dịch bromine làm mất màu nước bromine, cộng H2, cộng nước) và phản ứng trùng hợp tạo polymer (như polyethylene – PE từ C2H4)."
+                ],
+                example: "C2H4 làm mất màu dung dịch Br2 (C2H4 + Br2 → C2H4Br2), còn CH4 không làm mất màu dung dịch Br2 ở điều kiện thường."
+              }
+            ]
+          },
+          {
+            id: "g9_t3",
+            grade: "9",
+            name: "Chủ đề 3 (Lớp 9): Alcohol, Acetic Acid, Ester & Carbohydrate",
+            badge: "50 Câu • 120 Phút",
+            count: 50,
+            duration: PRACTICE_SECONDS,
+            examDesc: "50 câu hỏi đúng chủ đề Alcohol, Acetic acid, Ester & Carbohydrate: ester hóa, tráng bạc và thủy phân.",
+            knowledgeSections: [
+              {
+                heading: "1. Ethylic alcohol (C2H5OH), Acetic acid (CH3COOH) và Phản ứng ester hóa",
+                points: [
+                  "Ethylic alcohol (C2H5OH) có nhóm -OH, tan vô hạn trong nước, phản ứng với kim loại mạnh (như Na) giải phóng H2 và phản ứng cháy tỏa nhiều nhiệt.",
+                  "Acetic acid (CH3COOH) có nhóm -COOH, thể hiện tính acid yếu (làm quỳ tím hơi hồng, tác dụng với base, oxide base, muối carbonate, kim loại đứng trước H).",
+                  "Phản ứng ester hóa: CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O (đun nóng, xúc tác H2SO4 đặc) tạo ethyl acetate (CH3COOC2H5) và nước."
+                ],
+                example: "Nhỏ giấm ăn (chứa acetic acid) vào bột baking soda (NaHCO3) thấy sủi bọt khí CO2 do phản ứng giữa acid và muối carbonate."
+              },
+              {
+                heading: "2. Carbohydrate: Glucose, Saccharose, Tinh bột và Cellulose",
+                points: [
+                  "Glucose (C6H12O6) là chất rắn vị ngọt, tan tốt trong nước, có trong quả chín, mật ong và máu người; tham gia phản ứng tráng bạc (tạo Ag kim loại khi đun với dung dịch AgNO3 trong NH3).",
+                  "Saccharose (C12H22O11) có nhiều trong mía, củ cải đường, thốt nốt; không tham gia phản ứng tráng bạc trực tiếp, khi thủy phân tạo glucose và fructose.",
+                  "Tinh bột và cellulose đều là polysaccharide có công thức chung dạng (C6H10O5)n; tinh bột tạo màu xanh tím đặc trưng với dung dịch iodine."
+                ],
+                example: "1 mol glucose tráng bạc thu được tối đa 2 mol Ag; 1 mol saccharose thủy phân hoàn toàn rồi tráng bạc cho 1 mol glucose + 1 mol fructose → thu được tối đa 4 mol Ag."
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+
+    // HƯỚNG DẪN HỌC TỪ CƠ BẢN: giải thích cách tiếp cận, công thức và ví dụ cho người mất gốc.
+    const BEGINNER_GUIDES = {
+      g6_t1: {
+        intro: "Bắt đầu bằng cách phân biệt VẬT THỂ (đồ vật/sự vật ta nhìn thấy) với CHẤT (vật liệu tạo nên vật thể). Sau đó học ba thể rắn – lỏng – khí và các quá trình chuyển thể.",
+        steps: [
+          "Vật thể là một sự vật cụ thể như cái bàn, cây bút, giọt nước. Chất là thứ cấu tạo nên vật thể, chẳng hạn bàn có thể làm từ gỗ, kim loại hoặc nhựa. Một vật thể có thể gồm một hay nhiều chất.",
+          "Hãy nhớ ba thể: rắn có hình dạng và thể tích xác định; lỏng có thể tích xác định nhưng hình dạng phụ thuộc bình chứa; khí không có hình dạng và thể tích xác định, thường lan ra chiếm đầy bình.",
+          "Chuyển thể là thay đổi trạng thái, không nhất thiết tạo ra chất mới: rắn → lỏng là nóng chảy; lỏng → rắn là đông đặc; lỏng → khí là bay hơi; khí → lỏng là ngưng tụ.",
+          "Nhiệt độ nóng chảy là nhiệt độ chất rắn chuyển thành lỏng; nhiệt độ sôi là nhiệt độ chất lỏng sôi. Với nước tinh khiết ở áp suất chuẩn: nóng chảy 0°C, sôi 100°C."
+        ],
+        worked: "Nước đá để ngoài trời tan thành nước: nóng chảy. Nước đọng thành giọt bên ngoài cốc nước lạnh: hơi nước trong không khí ngưng tụ. Khi đun nước đến sôi, nước chuyển từ lỏng sang khí.",
+        remember: "Mẹo nhớ: RẮN → LỎNG = nóng chảy; LỎNG → RẮN = đông đặc; LỎNG → KHÍ = bay hơi; KHÍ → LỎNG = ngưng tụ."
+      },
+      g6_t2: {
+        intro: "Chủ đề này trả lời hai câu hỏi: oxygen có vai trò gì và không khí gồm những khí nào? Cần phân biệt oxygen với không khí: oxygen chỉ là một thành phần của không khí.",
+        steps: [
+          "Oxygen có công thức phân tử O₂, là khí không màu, không mùi, không vị, ít tan trong nước. Oxygen cần cho hô hấp của nhiều sinh vật và duy trì sự cháy.",
+          "Oxygen không tự bốc cháy; nó hỗ trợ chất khác cháy. Vì vậy que đóm còn tàn đỏ bùng cháy sáng hơn khi đưa vào bình oxygen.",
+          "Không khí là hỗn hợp nhiều khí: khoảng 78% nitrogen, 21% oxygen và 1% các khí khác. Các tỉ lệ này tính theo thể tích không khí khô gần mặt đất.",
+          "Ô nhiễm không khí có thể do khí thải xe cộ, nhà máy, đốt rác và cháy rừng. Cần giảm phát thải, xử lí khí thải và không đốt rác tùy tiện."
+        ],
+        worked: "Một bình có 1 000 mL không khí: thể tích oxygen xấp xỉ 21% × 1 000 = 210 mL. Phần còn lại khoảng 790 mL gồm nitrogen và các khí khác.",
+        remember: "Nhớ số liệu 78 – 21 – 1. Oxygen duy trì sự cháy và cần cho hô hấp; nitrogen chiếm phần lớn không khí."
+      },
+      g6_t3: {
+        intro: "Hãy xác định hỗn hợp có những chất nào, chúng có tan hay không, rồi mới chọn cách tách. Không phải cứ lọc là tách được mọi chất.",
+        steps: [
+          "Chất tinh khiết chỉ gồm một chất; hỗn hợp gồm từ hai chất trở lên trộn với nhau. Nước cất là ví dụ chất tinh khiết; nước muối là hỗn hợp.",
+          "Hỗn hợp đồng nhất có thành phần giống nhau ở mọi vị trí, nhìn thường chỉ thấy một pha như nước đường. Hỗn hợp không đồng nhất có thành phần không đều, có thể thấy các lớp hoặc hạt như cát trong nước.",
+          "Lọc dùng để tách chất rắn không tan khỏi chất lỏng. Chất rắn bị giữ trên giấy lọc, chất lỏng đi qua.",
+          "Cô cạn làm dung môi bay hơi để thu chất rắn tan còn lại, ví dụ lấy muối từ nước muối. Chiết dùng để tách hai chất lỏng không hòa tan vào nhau, tạo thành hai lớp."
+        ],
+        worked: "Muốn tách hỗn hợp cát + muối + nước: lọc trước để giữ cát; dung dịch đi qua còn nước muối; cô cạn nước muối để nước bay hơi và thu muối.",
+        remember: "Lọc = rắn không tan; cô cạn = chất rắn tan trong dung môi; chiết = hai chất lỏng không hòa tan."
+      },
+      g7_t1: {
+        intro: "Nguyên tử là hạt vô cùng nhỏ cấu tạo nên chất. Muốn làm bài, trước tiên hãy nhớ điện tích của ba hạt, sau đó dùng số hiệu nguyên tử Z để tìm số proton và electron.",
+        steps: [
+          "Nguyên tử gồm hạt nhân ở giữa và lớp vỏ electron. Hạt nhân có proton (p, điện tích +1) và neutron (n, không mang điện); electron (e, điện tích −1) chuyển động ở lớp vỏ.",
+          "Nguyên tử trung hòa về điện nên số proton bằng số electron: p = e = Z. Z là số hiệu nguyên tử, cũng là số đơn vị điện tích hạt nhân.",
+          "Số khối gần đúng A = p + n, do khối lượng electron rất nhỏ. Từ đó tìm neutron bằng n = A − Z khi đề cho số khối A và Z.",
+          "Nguyên tố hóa học gồm các nguyên tử có cùng số proton. Kí hiệu hóa học có một hoặc hai chữ cái; chữ đầu viết hoa, chữ thứ hai (nếu có) viết thường."
+        ],
+        worked: "Nguyên tử có Z = 11 và 12 neutron: p = 11; vì trung hòa nên e = 11; số khối gần đúng A = 11 + 12 = 23. Có 11 proton nên đó là nguyên tố sodium, kí hiệu Na.",
+        remember: "Ba công thức cần thuộc: p = Z; e = Z (nguyên tử trung hòa); n = A − Z."
+      },
+      g7_t2: {
+        intro: "Bảng tuần hoàn không phải bảng cần học thuộc từng ô. Hãy dùng vị trí nguyên tố để suy ra cấu tạo electron: chu kì cho biết số lớp electron, nhóm A thường cho biết số electron lớp ngoài cùng.",
+        steps: [
+          "Các nguyên tố được sắp xếp theo chiều tăng dần của số proton (điện tích hạt nhân). Mỗi ô thường có số hiệu nguyên tử, kí hiệu, tên và nguyên tử khối.",
+          "Chu kì là hàng ngang. Với kiến thức nhóm A ở cấp học này, số thứ tự chu kì cho biết số lớp electron của nguyên tử.",
+          "Nhóm A là cột dọc; các nguyên tố cùng nhóm A thường có cùng số electron lớp ngoài cùng. Riêng helium có 2 electron nhưng nằm ở nhóm khí hiếm.",
+          "Kim loại thường có ánh kim, dẫn điện và dẫn nhiệt; phi kim thường không có đủ các tính chất đó; khí hiếm có lớp electron ngoài cùng bền nên ít phản ứng."
+        ],
+        worked: "Z = 16 có cách phân bố electron 2 | 8 | 6: có 3 lớp nên thuộc chu kì 3; có 6 electron ngoài cùng nên thuộc nhóm VIA (nhóm 16 theo cách đánh số hiện đại).",
+        remember: "Đọc cấu hình electron từ trong ra ngoài: số lớp = chu kì; số electron lớp ngoài cùng giúp xác định nhóm A."
+      },
+      g7_t3: {
+        intro: "Phần này có ba ý liên kết: nguyên tử liên kết tạo phân tử hoặc hợp chất; kiểu liên kết giải thích cách các nguyên tử gắn với nhau; hóa trị giúp viết công thức hóa học.",
+        steps: [
+          "Phân tử gồm các nguyên tử liên kết với nhau. Đơn chất tạo từ một nguyên tố (H₂, O₂); hợp chất tạo từ hai hay nhiều nguyên tố (H₂O, CO₂).",
+          "Liên kết ion hình thành do lực hút giữa ion dương và ion âm; thường gặp khi kim loại nhường electron cho phi kim nhận electron, ví dụ NaCl.",
+          "Liên kết cộng hóa trị hình thành khi các nguyên tử dùng chung một hay nhiều cặp electron; thường gặp giữa các nguyên tử phi kim, ví dụ H₂O, CO₂.",
+          "Hóa trị biểu thị khả năng liên kết. Quy tắc hóa trị với công thức AₓBᵧ: a × x = b × y. H và O thường được dùng làm mốc: H hóa trị I, O hóa trị II."
+        ],
+        worked: "Lập công thức hợp chất của Al hóa trị III và O hóa trị II: đặt AlₓOᵧ, ta có 3x = 2y. Chọn số nguyên tối giản x = 2, y = 3 nên công thức là Al₂O₃.",
+        remember: "Khi lập công thức, viết hóa trị trước, áp dụng quy tắc a×x = b×y, rút chỉ số về tỉ lệ nguyên nhỏ nhất."
+      },
+      g8_t1: {
+        intro: "Muốn giải bài tính toán hóa học, hãy đi theo đúng thứ tự: viết và cân bằng phương trình → đổi dữ kiện ra mol → dùng tỉ lệ hệ số → đổi sang đại lượng đề hỏi.",
+        steps: [
+          "Phản ứng hóa học biến đổi chất tham gia thành sản phẩm. Nguyên tử không tự sinh ra hay mất đi mà được sắp xếp lại, vì vậy số nguyên tử mỗi nguyên tố ở hai vế phải bằng nhau.",
+          "Cân bằng phương trình bằng cách đặt hệ số trước công thức, không được tự ý đổi chỉ số trong công thức hóa học.",
+          "Mol là lượng chất. Công thức n = m/M, trong đó n tính bằng mol, m bằng gam, M bằng g/mol. Suy ra m = nM và M = m/n.",
+          "Với khí ở điều kiện chuẩn đang dùng trong trang web (25°C, 1 bar), V = n × 24,79 (lít) và n = V/24,79. Luôn kiểm tra đề có dùng đúng điều kiện này không.",
+          "Định luật bảo toàn khối lượng: tổng khối lượng chất tham gia bằng tổng khối lượng sản phẩm trong hệ kín."
+        ],
+        worked: "Có 9 g nước, M(H₂O) = 18 g/mol: n = 9/18 = 0,5 mol. Nếu là 0,5 mol khí ở điều kiện chuẩn nêu trên thì V = 0,5 × 24,79 = 12,395 L.",
+        remember: "Bảng đổi mol: n = m/M; m = nM; khí ở 25°C, 1 bar: n = V/24,79 và V = 24,79n."
+      },
+      g8_t2: {
+        intro: "Bài dung dịch thường hỏi ba đại lượng: khối lượng chất tan, khối lượng dung dịch hoặc thể tích dung dịch. Đọc kĩ xem đề cho gì và hỏi gì trước khi thay số.",
+        steps: [
+          "Dung dịch là hỗn hợp đồng nhất gồm chất tan và dung môi. Ví dụ nước muối: muối là chất tan, nước là dung môi.",
+          "Khối lượng dung dịch bằng khối lượng chất tan cộng khối lượng dung môi: mdd = mct + mdm. Khi hòa tan, tổng khối lượng được bảo toàn nếu không thất thoát.",
+          "Độ tan S cho biết số gam chất tan tối đa hòa tan trong 100 g nước để tạo dung dịch bão hòa ở nhiệt độ xác định. Độ tan phụ thuộc chất và nhiệt độ.",
+          "Nồng độ phần trăm: C% = (m chất tan / m dung dịch) × 100%. Đơn vị là phần trăm, không được lấy khối lượng dung môi làm mẫu số.",
+          "Nồng độ mol: CM = n chất tan / V dung dịch (L). Nếu thể tích cho bằng mL, phải đổi sang lít bằng cách chia cho 1 000."
+        ],
+        worked: "Hòa tan 10 g muối vào 90 g nước: mdd = 10 + 90 = 100 g; C% = 10/100 × 100% = 10%.",
+        remember: "C% dùng khối lượng (gam); CM dùng số mol và thể tích dung dịch (lít). Hai công thức không được nhầm mẫu số."
+      },
+      g8_t3: {
+        intro: "Học theo dấu hiệu nhận biết và kiểu phản ứng. Trước hết nhận biết acid/base, sau đó đọc pH, cuối cùng phân loại oxide và muối.",
+        steps: [
+          "Acid là hợp chất có khả năng tạo ion H⁺ trong dung dịch; ví dụ HCl, H₂SO₄, HNO₃, CH₃COOH. Dung dịch acid làm quỳ tím hóa đỏ.",
+          "Base thường gồm nguyên tử kim loại liên kết với nhóm hydroxide (OH); ví dụ NaOH, Ca(OH)₂. Base tan trong nước gọi là kiềm; dung dịch kiềm làm quỳ tím hóa xanh.",
+          "Thang pH: nhỏ hơn 7 là acid; bằng 7 là trung tính; lớn hơn 7 là base. pH càng thấp thì tính acid càng mạnh; pH càng cao (trên 7) thì tính base càng mạnh.",
+          "Oxide là hợp chất gồm oxygen và một nguyên tố khác. Oxide base thường là oxide kim loại; oxide acid thường là oxide của phi kim. Cần dựa vào tính chất cụ thể, không nên chỉ học mẹo máy móc.",
+          "Muối gồm cation kim loại (hoặc NH₄⁺) và anion gốc acid. Phản ứng trung hòa giữa acid và base tạo muối và nước."
+        ],
+        worked: "HCl + NaOH → NaCl + H₂O. HCl là acid, NaOH là base, NaCl là muối. Đây là phản ứng trung hòa vì sản phẩm có muối và nước.",
+        remember: "Quỳ tím: acid → đỏ; kiềm → xanh. pH: <7 acid, =7 trung tính, >7 base. Trung hòa: acid + base → muối + nước."
+      },
+      g9_t1: {
+        intro: "Dãy hoạt động hóa học giúp dự đoán kim loại có phản ứng với acid hay dung dịch muối không. Khi làm bài, xác định vị trí kim loại trước rồi mới viết phương trình.",
+        steps: [
+          "Dãy hoạt động theo chiều giảm dần: K, Na, Ca, Mg, Al, Zn, Fe, Ni, Sn, Pb, (H), Cu, Hg, Ag, Pt, Au. Kim loại càng về bên trái nhìn chung hoạt động càng mạnh.",
+          "Kim loại đứng trước hydrogen có thể đẩy hydrogen khỏi một số acid loãng như HCl, H₂SO₄ loãng, tạo muối và H₂. Các kim loại rất mạnh như K, Na, Ca phản ứng với nước trước nên không áp dụng máy móc quy tắc này.",
+          "Kim loại đứng trước có thể đẩy kim loại đứng sau ra khỏi dung dịch muối, nếu phản ứng phù hợp. Không dùng quy tắc này cho kim loại phản ứng với nước trước như K, Na, Ca trong dung dịch nước.",
+          "Kim loại có thể tác dụng với oxygen tạo oxide; một số kim loại tác dụng với phi kim khác tạo muối. Khi viết phương trình phải cân bằng số nguyên tử hai vế.",
+          "Bài toán thường dùng tỉ lệ mol từ phương trình. Nếu thu khí ở điều kiện chuẩn 25°C, 1 bar thì dùng V = n × 24,79 L."
+        ],
+        worked: "Fe + CuSO₄ → FeSO₄ + Cu. Fe đứng trước Cu nên đẩy được Cu ra khỏi dung dịch muối. Nếu có 0,2 mol Zn phản ứng hết với HCl dư, phương trình cho tỉ lệ Zn : H₂ = 1 : 1, vậy n(H₂)=0,2 mol và V=0,2×24,79=4,958 L.",
+        remember: "Đứng trước H: thường giải phóng H₂ với acid loãng. Đứng trước kim loại trong muối: có thể đẩy kim loại đó ra khỏi dung dịch."
+      },
+      g9_t2: {
+        intro: "Hydrocarbon là hợp chất chỉ gồm carbon và hydrogen. Phân biệt alkane và alkene bằng loại liên kết giữa các nguyên tử carbon; từ đó suy ra phản ứng đặc trưng.",
+        steps: [
+          "Alkane mạch hở chỉ có liên kết đơn C–C và C–H. Công thức chung của alkane mạch hở là CₙH₂ₙ₊₂ (n ≥ 1). Methane CH₄ là alkane đơn giản nhất.",
+          "Alkane tương đối kém hoạt động ở điều kiện thường; phản ứng đặc trưng thường học là phản ứng thế với halogen khi có điều kiện thích hợp và phản ứng cháy.",
+          "Alkene mạch hở có một liên kết đôi C=C, công thức chung CₙH₂ₙ (n ≥ 2). Ethylene C₂H₄ là ví dụ đơn giản.",
+          "Liên kết đôi khiến alkene dễ tham gia phản ứng cộng. Ethylene làm mất màu dung dịch bromine; alkene cũng có thể cộng hydrogen và tham gia phản ứng trùng hợp.",
+          "Đốt cháy hoàn toàn hydrocarbon tạo CO₂ và H₂O. Cân bằng C trước, H tiếp theo, O sau cùng để tránh nhầm."
+        ],
+        worked: "Ethylene cộng bromine: C₂H₄ + Br₂ → C₂H₄Br₂. Một liên kết đôi được chuyển thành liên kết đơn và hai nguyên tử bromine cộng vào hai carbon; dung dịch bromine bị mất màu.",
+        remember: "Alkane: chỉ liên kết đơn, phản ứng đặc trưng là thế. Alkene: có C=C, phản ứng đặc trưng là cộng và làm mất màu nước bromine."
+      },
+      g9_t3: {
+        intro: "Chủ đề gồm hai nhóm lớn: hợp chất có nhóm chức như alcohol, acetic acid, ester; và carbohydrate như glucose, saccharose, tinh bột, cellulose. Hãy học cấu tạo – tính chất – phản ứng nhận biết.",
+        steps: [
+          "Ethylic alcohol (ethanol) có công thức C₂H₅OH và nhóm –OH. Chất này tan vô hạn trong nước, cháy tạo CO₂ và H₂O; phản ứng với sodium giải phóng hydrogen.",
+          "Acetic acid có công thức CH₃COOH và nhóm –COOH, tạo nên tính acid. Nó làm quỳ tím hóa đỏ, phản ứng với base tạo muối và nước, phản ứng với carbonate giải phóng CO₂.",
+          "Ester hóa là phản ứng giữa acid carboxylic và alcohol, thường có H₂SO₄ đặc xúc tác và đun nóng, tạo ester và nước. Phản ứng thuận nghịch.",
+          "Glucose C₆H₁₂O₆ có tính khử và tham gia phản ứng tráng bạc. Saccharose C₁₂H₂₂O₁₁ không tráng bạc trực tiếp; thủy phân tạo glucose và fructose.",
+          "Tinh bột và cellulose có công thức chung dạng (C₆H₁₀O₅)ₙ. Tinh bột cho màu xanh tím với iodine; cellulose là thành phần quan trọng của thành tế bào thực vật."
+        ],
+        worked: "Phản ứng ester hóa: CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O. Sản phẩm ester là ethyl acetate. Với bài tráng bạc, cần nhớ 1 mol glucose tạo tối đa 2 mol Ag theo kiến thức phổ thông.",
+        remember: "Ethanol: C₂H₅OH; acetic acid: CH₃COOH; glucose: tráng bạc; saccharose: cần thủy phân trước; tinh bột: iodine xanh tím."
+      }
+    };
+
+    const SPECIAL_TOPICS = [
+      {
+        id: "inorganic",
+        grade: "9",
+        name: "Chuyên Hóa 1: Hóa Vô Cơ Chuyên 9 → 10",
+        badge: "150 Câu • 360 Phút",
+        count: 150,
+        duration: SPECIAL_SECONDS,
+        desc: "150 câu hỏi không trùng lặp đúng trọng tâm Hóa vô cơ nâng cao: nhiệt phân muối carbonate/hydrocarbonate, nhiệt nhôm, khử oxit, lưỡng tính."
+      },
+      {
+        id: "organic",
+        grade: "9",
+        name: "Chuyên Hóa 2: Hóa Hữu Cơ Chuyên 9 → 10",
+        badge: "150 Câu • 360 Phút",
+        count: 150,
+        duration: SPECIAL_SECONDS,
+        desc: "150 câu hỏi không trùng lặp đúng trọng tâm Hóa hữu cơ nâng cao: carbohydrate, amino acid, benzene, styrene, phản ứng đốt cháy & cộng."
+      }
+    ];
+
+    function getAllTopicConfigs() {
+      const list = [];
+      Object.values(GRADES_DATA).forEach((g) => g.topics.forEach((t) => list.push(t)));
+      SPECIAL_TOPICS.forEach((t) => list.push(t));
+      return list;
+    }
+
+    function findTopicConfig(topicId) {
+      return getAllTopicConfigs().find((t) => t.id === topicId) || null;
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return "—";
+      const d = new Date(ts);
+      return d.toLocaleString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+    }
+
+    // =========================================================================
+    // DỮ LIỆU TÀI KHOẢN & BẢNG XẾP HẠNG (CHUỖI >= 3 MỚI LÊN)
+    // =========================================================================
+    function createDefaultStore(lockedGrade = "9") {
+      const topics = {};
+      getAllTopicConfigs().forEach((t) => {
+        topics[t.id] = {
+          seed: Math.floor(Math.random() * 899999) + 100000,
+          questions: null,
+          answers: {},
+          currentIndex: 0,
+          remainingSeconds: t.duration,
+          isPaused: false,
+          isSubmitted: false,
+          score: null
+        };
+      });
+      return {
+        xp: 0,
+        streak: 0,
+        maxStreak: 0,
+        rankedAt: null,
+        selectedGrade: lockedGrade,
+        activeTopicId: null,
+        topics
+      };
+    }
+
+    function normalizeStore(rawParsed, fallbackGrade = "9") {
+      const base = createDefaultStore(fallbackGrade);
+      const merged = { ...base.topics };
+      if (rawParsed && rawParsed.topics) {
+        Object.keys(merged).forEach((id) => {
+          if (rawParsed.topics[id]) merged[id] = { ...merged[id], ...rawParsed.topics[id] };
+        });
+      }
+      const xp = Number(rawParsed?.xp) || 0;
+      const streak = Number(rawParsed?.streak) || 0;
+      const maxStreak = Math.max(Number(rawParsed?.maxStreak) || 0, streak);
+      const rankedAt = maxStreak >= 3 ? (rawParsed?.rankedAt || null) : null;
+      return {
+        xp,
+        streak,
+        maxStreak,
+        rankedAt,
+        selectedGrade: fallbackGrade,
+        activeTopicId: rawParsed?.activeTopicId || null,
+        topics: merged
+      };
+    }
+
+    function getAccountsDB() {
+      try {
+        const raw = localStorage.getItem(ACCOUNTS_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAccountsDB(db) {
+      try {
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(db));
+      } catch {}
+    }
+
+    function getCurrentUsername() {
+      try {
+        return localStorage.getItem(CURRENT_USER_KEY) || "";
+      } catch {
+        return "";
+      }
+    }
+
+    function setCurrentUsername(username) {
+      try {
+        if (username) localStorage.setItem(CURRENT_USER_KEY, username);
+        else localStorage.removeItem(CURRENT_USER_KEY);
+      } catch {}
+    }
+
+    let currentUser = getCurrentUsername();
+    let store = loadStoreForUser(currentUser);
+    let timerInterval = null;
+    let showHintForCurrentQuestion = false;
+
+    function getActiveGrade() {
+      if (currentUser) {
+        const acc = getAccountsDB()[currentUser];
+        if (acc && acc.grade) return String(acc.grade);
+      }
+      return String(store.selectedGrade || "9");
+    }
+
+    function loadStoreForUser(username) {
+      if (username) {
+        const db = getAccountsDB();
+        if (db[username]) {
+          return normalizeStore(db[username].store, String(db[username].grade || "9"));
+        }
+      }
+      try {
+        const raw = localStorage.getItem(GUEST_STORE_KEY);
+        if (!raw) return createDefaultStore("9");
+        const parsed = JSON.parse(raw);
+        parsed.streak = 0;
+        parsed.maxStreak = 0;
+        parsed.rankedAt = null;
+        return normalizeStore(parsed, parsed.selectedGrade || "9");
+      } catch {
+        return createDefaultStore("9");
+      }
+    }
+
+    function saveStore() {
+      if (!currentUser) {
+        store.streak = 0;
+        store.maxStreak = 0;
+        store.rankedAt = null;
+        try {
+          localStorage.setItem(GUEST_STORE_KEY, JSON.stringify(store));
+        } catch {}
+      } else {
+        if (store.streak > (store.maxStreak || 0)) {
+          store.maxStreak = store.streak;
+        }
+        if (store.maxStreak >= 3 && !store.rankedAt) {
+          store.rankedAt = Date.now();
+        }
+        const db = getAccountsDB();
+        if (db[currentUser]) {
+          store.selectedGrade = String(db[currentUser].grade);
+          db[currentUser].store = store;
+          db[currentUser].updatedAt = Date.now();
+          saveAccountsDB(db);
+        }
+      }
+      updateHud();
+    }
+
+    function getLeaderboardList() {
+      const db = getAccountsDB();
+      const rows = [];
+      Object.values(db).forEach((acc) => {
+        const st = acc.store || {};
+        const maxStreak = Math.max(Number(st.maxStreak) || 0, Number(st.streak) || 0);
+        if (maxStreak < 3) return;
+
+        let completedCount = 0;
+        Object.values(st.topics || {}).forEach((t) => {
+          if (t && t.isSubmitted) completedCount += 1;
+        });
+        const totalTopics = (GRADES_DATA[String(acc.grade)]?.topics.length || 3) + (String(acc.grade) === "9" ? SPECIAL_TOPICS.length : 0);
+
+        rows.push({
+          username: acc.username,
+          fullName: acc.fullName || acc.username,
+          grade: String(acc.grade || "9"),
+          className: acc.className || "",
+          xp: Number(st.xp) || 0,
+          streak: Number(st.streak) || 0,
+          maxStreak,
+          rankedAt: st.rankedAt || acc.updatedAt || acc.createdAt || Date.now(),
+          completedCount,
+          totalTopics,
+          isMe: acc.username === currentUser
+        });
+      });
+
+      rows.sort((a, b) => {
+        if (b.maxStreak !== a.maxStreak) return b.maxStreak - a.maxStreak;
+        if (b.xp !== a.xp) return b.xp - a.xp;
+        return (a.rankedAt || 0) - (b.rankedAt || 0);
+      });
+
+      return rows;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function buildLeaderboardHTML() {
+      const rows = getLeaderboardList();
+
+      return `
+        <div class="leaderboard-card">
+          <div class="lb-header">
+            <div>
+              <h3>🏆 Bảng Xếp Hạng (Chỉ hiển thị tài khoản đạt Chuỗi ≥ 3)</h3>
+              <p style="font-size:0.84rem; color:#64748b; margin-top:2px;">
+                Đạt chuỗi trả lời đúng liên tiếp từ 3 câu trở lên sẽ được ghi nhận vào bảng xếp hạng cùng thời điểm đạt mốc.
+              </p>
+            </div>
+          </div>
+
+          <div class="lb-table-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th style="width:72px;">Hạng</th>
+                  <th>Học sinh</th>
+                  <th>Lớp</th>
+                  <th>Kỷ lục chuỗi</th>
+                  <th>Tổng XP</th>
+                  <th>Thời gian lên BXH</th>
+                  <th>Bài đã nộp</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length === 0 ? `
+                  <tr>
+                    <td colspan="7" style="text-align:center; padding:24px; color:#64748b;">
+                      Chưa có tài khoản nào đạt chuỗi ≥ 3 để lên bảng xếp hạng. Hãy đăng nhập và trả lời đúng liên tiếp 3 câu!
+                    </td>
+                  </tr>
+                ` : rows.map((r, i) => {
+                  const rank = i + 1;
+                  const medal = rank === 1 ? "🥇 1" : rank === 2 ? "🥈 2" : rank === 3 ? "🥉 3" : `#${rank}`;
+                  const rankCls = rank <= 3 ? `rank-${rank}` : "";
+                  return `
+                    <tr class="${r.isMe ? "is-me" : ""}">
+                      <td><span class="rank-badge ${rankCls}">${medal}</span></td>
+                      <td>
+                        ${escapeHtml(r.fullName)}
+                        ${r.isMe ? `<span class="me-tag">Bạn</span>` : ""}
+                        <div style="font-size:0.76rem; color:#64748b; font-weight:500;">@${escapeHtml(r.username)}</div>
+                      </td>
+                      <td>${escapeHtml(r.className || `Khối ${r.grade}`)}</td>
+                      <td><span class="streak-pill">🔥 ${r.maxStreak} chuỗi</span></td>
+                      <td><span class="xp-pill">${r.xp.toLocaleString("vi-VN")} XP</span></td>
+                      <td style="font-size:0.83rem; color:#334155;">${escapeHtml(formatDateTime(r.rankedAt))}</td>
+                      <td>${r.completedCount}/${r.totalTopics}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLeaderboardInto(el) {
+      if (!el) return;
+      el.innerHTML = buildLeaderboardHTML();
+    }
+
+    function openAccountModal(defaultTab = "login") {
+      const modal = document.getElementById("accountModal");
+      const loggedInPanel = document.getElementById("loggedInPanel");
+      const authFormsPanel = document.getElementById("authFormsPanel");
+      const titleEl = document.getElementById("accountModalTitle");
+      const errBox = document.getElementById("authErrorBox");
+      errBox.classList.add("hidden");
+
+      if (currentUser) {
+        const acc = getAccountsDB()[currentUser];
+        if (acc) {
+          titleEl.textContent = "👤 Hồ Sơ Tài Khoản";
+          loggedInPanel.classList.remove("hidden");
+          authFormsPanel.classList.add("hidden");
+          document.getElementById("profileFullName").textContent = acc.fullName;
+          document.getElementById("profileUsernameClass").textContent = `@${acc.username} • Lớp ${acc.className || `Khối ${acc.grade}`}`;
+          document.getElementById("profileXp").textContent = store.xp.toLocaleString("vi-VN");
+          document.getElementById("profileMaxStreak").textContent = Math.max(store.maxStreak || 0, store.streak || 0);
+
+          const lb = getLeaderboardList();
+          const myIdx = lb.findIndex((r) => r.username === currentUser);
+          document.getElementById("profileRank").textContent = myIdx >= 0 ? `#${myIdx + 1}` : "Chưa đạt ≥3";
+          modal.classList.remove("hidden");
+          return;
+        }
+      }
+
+      titleEl.textContent = "👤 Đăng Nhập / Đăng Ký Tài Khoản";
+      loggedInPanel.classList.add("hidden");
+      authFormsPanel.classList.remove("hidden");
+      switchAuthTab(defaultTab);
+      modal.classList.remove("hidden");
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById("loginForm");
+      const regForm = document.getElementById("registerForm");
+      const tabLoginBtn = document.getElementById("tabLoginBtn");
+      const tabRegBtn = document.getElementById("tabRegisterBtn");
+      document.getElementById("authErrorBox").classList.add("hidden");
+
+      if (tab === "register") {
+        loginForm.classList.add("hidden");
+        regForm.classList.remove("hidden");
+        tabLoginBtn.classList.remove("active");
+        tabRegBtn.classList.add("active");
+      } else {
+        regForm.classList.add("hidden");
+        loginForm.classList.remove("hidden");
+        tabRegBtn.classList.remove("active");
+        tabLoginBtn.classList.add("active");
+      }
+    }
+
+    function showAuthError(msg) {
+      const box = document.getElementById("authErrorBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function initAccountAndLeaderboardUI() {
+      document.getElementById("btnOpenAccount").addEventListener("click", () => openAccountModal("login"));
+      document.getElementById("btnCloseAccountModal").addEventListener("click", () => {
+        document.getElementById("accountModal").classList.add("hidden");
+      });
+      document.getElementById("accountModal").addEventListener("click", (e) => {
+        if (e.target.id === "accountModal") document.getElementById("accountModal").classList.add("hidden");
+      });
+
+      document.getElementById("tabLoginBtn").addEventListener("click", () => switchAuthTab("login"));
+      document.getElementById("tabRegisterBtn").addEventListener("click", () => switchAuthTab("register"));
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const username = document.getElementById("loginUsername").value.trim().toLowerCase();
+        const password = document.getElementById("loginPassword").value;
+        const db = getAccountsDB();
+        const acc = db[username];
+        if (!acc || acc.password !== password) {
+          showAuthError("Sai tên đăng nhập hoặc mật khẩu.");
+          return;
+        }
+        stopTimer();
+        currentUser = username;
+        setCurrentUsername(username);
+        store = loadStoreForUser(username);
+        currentScreen = "home";
+        document.getElementById("loginForm").reset();
+        document.getElementById("accountModal").classList.add("hidden");
+        updateHud();
+        renderLobby();
+      });
+
+      document.getElementById("registerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById("regFullName").value.trim();
+        const grade = String(document.getElementById("regGrade").value || "9");
+        const className = document.getElementById("regClassName").value.trim().toUpperCase().replace(/\\s+/g, "");
+        const username = document.getElementById("regUsername").value.trim().toLowerCase();
+        const password = document.getElementById("regPassword").value;
+
+        if (!new RegExp("^" + grade + "A[0-9]{1,2}$").test(className)) {
+          showAuthError(`Lớp không hợp lệ. Bạn đã chọn khối ${grade}, hãy nhập theo dạng ${grade}A4 hoặc ${grade}A5.`);
+          return;
+        }
+        if (!/^[a-z0-9_]{3,24}$/.test(username)) {
+          showAuthError("Tên đăng nhập dài 3–24 ký tự, chỉ gồm chữ thường, số hoặc dấu gạch dưới (_).");
+          return;
+        }
+        if (password.length < 4) {
+          showAuthError("Mật khẩu phải có ít nhất 4 ký tự.");
+          return;
+        }
+        const db = getAccountsDB();
+        if (db[username]) {
+          showAuthError("Tên đăng nhập đã tồn tại.");
+          return;
+        }
+
+        const initialStore = createDefaultStore(grade);
+        db[username] = {
+          username,
+          fullName,
+          grade,
+          className,
+          password,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          store: initialStore
+        };
+        saveAccountsDB(db);
+
+        stopTimer();
+        currentUser = username;
+        setCurrentUsername(username);
+        store = loadStoreForUser(username);
+        currentScreen = "home";
+        document.getElementById("registerForm").reset();
+        document.getElementById("accountModal").classList.add("hidden");
+        updateHud();
+        renderLobby();
+      });
+
+      document.getElementById("btnLogoutAccount").addEventListener("click", () => {
+        stopTimer();
+        currentUser = "";
+        setCurrentUsername("");
+        store = loadStoreForUser("");
+        currentScreen = "home";
+        document.getElementById("accountModal").classList.add("hidden");
+        updateHud();
+        renderLobby();
+      });
+
+      document.getElementById("btnOpenLeaderboard").addEventListener("click", () => {
+        renderLeaderboardInto(document.getElementById("modalLeaderboardBody"));
+        document.getElementById("leaderboardModal").classList.remove("hidden");
+      });
+      document.getElementById("btnViewLbFromProfile").addEventListener("click", () => {
+        document.getElementById("accountModal").classList.add("hidden");
+        renderLeaderboardInto(document.getElementById("modalLeaderboardBody"));
+        document.getElementById("leaderboardModal").classList.remove("hidden");
+      });
+      document.getElementById("btnCloseLbModal").addEventListener("click", () => {
+        document.getElementById("leaderboardModal").classList.add("hidden");
+      });
+      document.getElementById("leaderboardModal").addEventListener("click", (e) => {
+        if (e.target.id === "leaderboardModal") document.getElementById("leaderboardModal").classList.add("hidden");
+      });
+    }
+
+    // =========================================================================
+    // BỘ SINH ĐỀ KHÔNG TRÙNG CÂU HỎI & ĐÚNG CHỦ ĐỀ (CHUẨN 24,79 LÍT)
+    // =========================================================================
+    function makeRng(seed) {
+      let a = (Number(seed) || 123456) >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function randInt(rngFn, min, max) {
+      return Math.floor(rngFn() * (max - min + 1)) + min;
+    }
+
+    function shuffle(rngFn, arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rngFn() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function fmtNum(val, decimals = 2) {
+      const safe = Number.isFinite(val) ? val : 0;
+      const fixed = Number(safe.toFixed(decimals));
+      return Number.isInteger(fixed) ? String(fixed) : String(fixed);
+    }
+
+    function formatHMS(totalSec) {
+      const safe = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const h = Math.floor(safe / 3600);
+      const m = Math.floor((safe % 3600) / 60);
+      const s = safe % 60;
+      return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
+    }
+
+    function makeMcq(rngFn, tag, prompt, correctVal, distractors, unit, hint, explanation) {
+      const fmtVal = (v) => (typeof v === "number" ? `${fmtNum(v)} ${unit}`.trim() : `${v}`);
+      const correctStr = fmtVal(correctVal);
+      const uniqueDistractors = [];
+      const seen = new Set([correctStr]);
+
+      for (const d of distractors) {
+        const s = fmtVal(d);
+        if (!seen.has(s) && !s.includes("NaN") && !s.includes("Infinity")) {
+          seen.add(s);
+          uniqueDistractors.push(s);
+        }
+        if (uniqueDistractors.length === 3) break;
+      }
+
+      let mult = 1.19;
+      while (uniqueDistractors.length < 3) {
+        const fb =
+          typeof correctVal === "number"
+            ? `${fmtNum(correctVal * mult)} ${unit}`.trim()
+            : `Giá trị khác #${uniqueDistractors.length + 1}`;
+        mult += 0.27;
+        if (!seen.has(fb)) {
+          seen.add(fb);
+          uniqueDistractors.push(fb);
+        }
+      }
+
+      const keys = ["A", "B", "C", "D"];
+      const pool = shuffle(rngFn, [
+        { text: correctStr, ok: true },
+        ...uniqueDistractors.map((t) => ({ text: t, ok: false }))
+      ]);
+
+      let answerKey = "A";
+      const options = pool.map((item, idx) => {
+        if (item.ok) answerKey = keys[idx];
+        return { key: keys[idx], text: item.text };
+      });
+
+      return { tag, prompt, options, answerKey, hint, explanation };
+    }
+
+    function generateTopicQuestion(topicId, seed, idx, usedPrompts) {
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const rng = makeRng(seed + (idx + 1) * 104729 + attempt * 7919);
+        const q = buildQuestionByTopicAndSlot(rng, topicId, idx + attempt);
+        if (!usedPrompts.has(q.prompt)) {
+          usedPrompts.add(q.prompt);
+          return q;
+        }
+      }
+      const fallbackRng = makeRng(seed + (idx + 1) * 999983);
+      const q = buildQuestionByTopicAndSlot(fallbackRng, topicId, idx);
+      q.prompt = `${q.prompt} [Mã #${idx + 1}]`;
+      return q;
+    }
+
+    function buildQuestionByTopicAndSlot(rng, topicId, slot) {
+      const k1 = randInt(rng, 2, 9);
+      const k2 = randInt(rng, 2, 8);
+      const k3 = randInt(rng, 1, 7);
+
+      if (topicId === "g6_t1") {
+        const mode = slot % 4;
+        if (mode === 0) {
+          const naturalItems = ["Cành cây xanh", "Hòn đá cuội", "Dòng suối tự nhiên", "Quặng sắt trong đất"];
+          const artificialItems = ["Chiếc thước nhựa", "Bình thủy tinh", "Đôi dép cao su", "Chìa khóa inox"];
+          const item = naturalItems[slot % naturalItems.length];
+          return makeMcq(rng, "CĐ1 Lớp 6 • Thể & Chuyển thể",
+            `Đối tượng nào sau đây là vật thể tự nhiên (mẫu #${slot + 1}: xét "${item}")?`,
+            item,
+            [artificialItems[0], artificialItems[1], artificialItems[2]],
+            "",
+            "Vật thể tự nhiên tồn tại sẵn trong tự nhiên, không do con người tạo ra.",
+            `"${item}" là vật thể tự nhiên; thước nhựa, bình thủy tinh, dép cao su, chìa khóa là vật thể nhân tạo.`
+          );
+        } else if (mode === 1) {
+          const tMelt = randInt(rng, 35, 70);
+          const tBoil = randInt(rng, 120, 180);
+          const tNow = randInt(rng, tMelt + 5, tBoil - 5);
+          return makeMcq(rng, "CĐ1 Lớp 6 • Nhiệt độ chuyển thể",
+            `Chất rắn X có nhiệt độ nóng chảy ${tMelt}°C và nhiệt độ sôi ${tBoil}°C. Ở ${tNow}°C, chất X ở thể nào?`,
+            "Thể lỏng",
+            ["Thể rắn", "Thể khí", "Vừa rắn vừa khí"],
+            "",
+            `So sánh ${tNow}°C với nhiệt độ nóng chảy (${tMelt}°C) và nhiệt độ sôi (${tBoil}°C).`,
+            `Vì ${tMelt}°C < ${tNow}°C < ${tBoil}°C nên X đã nóng chảy hoàn toàn và chưa sôi ⇒ tồn tại ở thể lỏng.`
+          );
+        } else if (mode === 2) {
+          return makeMcq(rng, "CĐ1 Lớp 6 • Đặc điểm 3 thể",
+            `Đặc điểm nào đúng với chất ở thể khí (trường hợp #${slot + 1})?`,
+            "Các hạt chuyển động hỗn loạn, khoảng cách xa nhau nên dễ nén",
+            ["Các hạt xếp khít, chỉ dao động quanh vị trí cân bằng", "Có hình dạng và thể tích luôn cố định", "Không thể lan tỏa ra toàn bộ bình chứa"],
+            "",
+            "Nhớ lại mô hình hạt ở thể rắn, thể lỏng và thể khí.",
+            "Chất khí có các hạt ở xa nhau và chuyển động tự do nên dễ bị nén và chiếm đầy thể tích bình chứa."
+          );
+        } else {
+          const procPairs = [
+            ["quá trình nóng chảy", "quá trình đông đặc", "quá trình bay hơi", "quá trình ngưng tụ"],
+            ["sự đông đặc", "sự nóng chảy", "sự sôi", "sự bay hơi"]
+          ];
+          const pair = procPairs[slot % procPairs.length];
+          return makeMcq(rng, "CĐ1 Lớp 6 • Quá trình chuyển thể",
+            `Quá trình chất chuyển từ thể lỏng sang thể rắn được gọi là gì (câu hỏi #${slot + 1})?`,
+            pair[0],
+            [pair[1], pair[2], pair[3]],
+            "",
+            "Lỏng → rắn là đông đặc; rắn → lỏng là nóng chảy.",
+            `Chất chuyển từ thể lỏng sang thể rắn gọi là ${pair[0]}.`
+          );
+        }
+      }
+
+      if (topicId === "g6_t2") {
+        const mode = slot % 4;
+        if (mode === 0) {
+          const vAir = k1 * 100;
+          return makeMcq(rng, "CĐ2 Lớp 6 • Thành phần không khí",
+            `Trong ${vAir} mL không khí khô (oxygen chiếm khoảng 21% thể tích), thể tích khí oxygen xấp xỉ bằng bao nhiêu?`,
+            vAir * 0.21,
+            [vAir * 0.78, vAir * 0.79, vAir * 0.01],
+            "mL",
+            "Lấy thể tích không khí nhân với 21% (0,21).",
+            `V(O2) ≈ ${vAir} × 21% = ${fmtNum(vAir * 0.21)} mL.`
+          );
+        } else if (mode === 1) {
+          const vAir = k2 * 50;
+          return makeMcq(rng, "CĐ2 Lớp 6 • Khí còn lại sau cháy",
+            `Đốt cháy hoàn toàn lượng chất dư để tiêu thụ hết phần oxygen (21%) trong ${vAir} mL không khí. Thể tích khí còn lại là:`,
+            vAir * 0.79,
+            [vAir * 0.21, vAir * 0.78, vAir * 0.5],
+            "mL",
+            "Thể tích còn lại chiếm 100% - 21% = 79% thể tích không khí ban đầu.",
+            `V(còn lại) ≈ ${vAir} × 79% = ${fmtNum(vAir * 0.79)} mL.`
+          );
+        } else if (mode === 2) {
+          return makeMcq(rng, "CĐ2 Lớp 6 • Tính chất oxygen",
+            `Tính chất vật lí nào sau đây của khí oxygen là đúng (câu #${slot + 1})?`,
+            "Ít tan trong nước và nặng hơn không khí",
+            ["Rất tan nhiều trong nước và nhẹ hơn không khí", "Có màu vàng lục và mùi hắc", "Nhẹ hơn khí hydrogen"],
+            "",
+            "Oxygen không màu, không mùi, ít tan trong nước, M(O2) = 32 > M(kk) ≈ 29.",
+            "Oxygen là chất khí không màu, không mùi, ít tan trong nước và nặng hơn không khí."
+          );
+        } else {
+          return makeMcq(rng, "CĐ2 Lớp 6 • Vai trò oxygen",
+            `Hai quá trình quan trọng có sự tham gia trực tiếp của khí oxygen là:`,
+            "Sự cháy và sự hô hấp",
+            ["Sự quang hợp và sự đông đặc", "Sự ngưng tụ và sự bay hơi", "Sự hòa tan và sự lọc"],
+            "",
+            "Cơ thể sống cần O2 để hô hấp; nhiên liệu cần O2 để cháy.",
+            "Oxygen duy trì sự hô hấp của sinh vật và duy trì sự cháy."
+          );
+        }
+      }
+
+      if (topicId === "g6_t3") {
+        const mode = slot % 4;
+        if (mode === 0) {
+          const mSalt = k1 * 5;
+          const mSand = k2 * 6;
+          const mWater = 100;
+          return makeMcq(rng, "CĐ3 Lớp 6 • Tách hỗn hợp",
+            `Hòa tan ${mSalt}g muối ăn và ${mSand}g cát vào ${mWater}g nước rồi lọc bỏ chất rắn không tan. Khối lượng chất rắn giữ lại trên giấy lọc là:`,
+            mSand,
+            [mSalt, mSalt + mSand, mWater],
+            "gam",
+            "Muối tan trong nước, cát không tan nên bị giữ lại trên giấy lọc.",
+            `Cát không tan trong nước nên khối lượng chất rắn trên giấy lọc là ${mSand} gam.`
+          );
+        } else if (mode === 1) {
+          const mSalt = k1 * 8;
+          const mWater = k2 * 50;
+          return makeMcq(rng, "CĐ3 Lớp 6 • Khối lượng dung dịch",
+            `Hòa tan hoàn toàn ${mSalt}g đường ăn vào ${mWater}g nước thu được dung dịch nước đường có khối lượng là:`,
+            mSalt + mWater,
+            [mWater, mSalt, mWater - mSalt],
+            "gam",
+            "m(dung dịch) = m(chất tan) + m(dung môi).",
+            `Khối lượng dung dịch = ${mSalt} + ${mWater} = ${mSalt + mWater} gam.`
+          );
+        } else if (mode === 2) {
+          return makeMcq(rng, "CĐ3 Lớp 6 • Phân loại hỗn hợp",
+            `Nước phù sa đục (hạt đất sét lơ lửng trong nước) là ví dụ của loại nào?`,
+            "Huyền phù",
+            ["Dung dịch", "Nhũ tương", "Chất tinh khiết"],
+            "",
+            "Hạt rắn lơ lửng trong chất lỏng tạo thành huyền phù.",
+            "Nước phù sa có các hạt rắn lơ lửng trong nước nên là huyền phù."
+          );
+        } else {
+          return makeMcq(rng, "CĐ3 Lớp 6 • Phương pháp tách chất",
+            `Để thu muối khan từ dung dịch muối ăn loãng, phương pháp phù hợp là:`,
+            "Cô cạn dung dịch",
+            ["Chiết bằng phễu chiết", "Lọc qua giấy lọc", "Dùng nam châm"],
+            "",
+            "Muối ăn tan trong nước và bền nhiệt nên dùng cô cạn để làm bay hơi nước.",
+            "Cô cạn giúp làm bay hơi nước và thu lại muối ăn rắn."
+          );
+        }
+      }
+
+      if (topicId === "g7_t1") {
+        const mode = slot % 4;
+        if (mode === 0) {
+          const p = randInt(rng, 6, 19);
+          const n = p + randInt(rng, 0, 2);
+          return makeMcq(rng, "CĐ1 Lớp 7 • Cấu tạo nguyên tử",
+            `Nguyên tử X có ${p} proton và ${n} neutron. Số electron trong nguyên tử X là:`,
+            p,
+            [n, p + n, n - p],
+            "electron",
+            "Trong nguyên tử trung hòa về điện, số electron bằng số proton.",
+            `Nguyên tử trung hòa có số e = số p = ${p} electron.`
+          );
+        } else if (mode === 1) {
+          const p = randInt(rng, 7, 17);
+          const n = p + 1;
+          return makeMcq(rng, "CĐ1 Lớp 7 • Tổng số hạt",
+            `Nguyên tử nguyên tố Y có số proton là ${p} và số neutron là ${n}. Tổng số hạt (p, n, e) của nguyên tử Y là:`,
+            2 * p + n,
+            [p + n, 2 * p, 2 * n + p],
+            "hạt",
+            "Tổng số hạt = số p + số n + số e = 2p + n.",
+            `Tổng số hạt = 2 × ${p} + ${n} = ${2 * p + n} hạt.`
+          );
+        } else if (mode === 2) {
+          const z = randInt(rng, 11, 17);
+          const outer = z - 10;
+          return makeMcq(rng, "CĐ1 Lớp 7 • Lớp electron",
+            `Nguyên tử nguyên tố có điện tích hạt nhân Z = ${z} có số electron ở lớp ngoài cùng là:`,
+            outer,
+            [2, 8, outer + 1],
+            "electron",
+            `Với Z = ${z} (từ 11 đến 17), cấu hình lớp electron là 2e | 8e | (Z - 10)e.`,
+            `Z = ${z} có phân bố 2, 8, ${outer} nên lớp ngoài cùng có ${outer} electron.`
+          );
+        } else {
+          return makeMcq(rng, "CĐ1 Lớp 7 • Nguyên tố hóa học",
+            `Dấu hiệu đặc trưng để nhận biết các nguyên tử thuộc cùng một nguyên tố hóa học là:`,
+            "Có cùng số proton trong hạt nhân",
+            ["Có cùng số neutron trong hạt nhân", "Có cùng khối lượng nguyên tử", "Có cùng tổng số hạt"],
+            "",
+            "Nguyên tố hóa học được xác định bởi số proton (điện tích hạt nhân).",
+            "Các nguyên tử cùng một nguyên tố hóa học luôn có cùng số proton."
+          );
+        }
+      }
+
+      if (topicId === "g7_t2") {
+        const mode = slot % 3;
+        if (mode === 0) {
+          const z = randInt(rng, 11, 17);
+          const group = z - 10;
+          return makeMcq(rng, "CĐ2 Lớp 7 • Chu kì & Nhóm",
+            `Nguyên tố có số hiệu nguyên tử Z = ${z} thuộc chu kì 3 và nhóm nào trong bảng tuần hoàn?`,
+            `Nhóm ${group}A`,
+            [`Nhóm ${group === 7 ? 6 : group + 1}A`, "Nhóm 2A", "Nhóm 8A"],
+            "",
+            "Số thứ tự nhóm A bằng số electron lớp ngoài cùng.",
+            `Z = ${z} có ${group} electron lớp ngoài cùng nên thuộc chu kì 3, nhóm ${group}A.`
+          );
+        } else if (mode === 1) {
+          const z = randInt(rng, 3, 9);
+          const group = z <= 2 ? z : z - 2;
+          return makeMcq(rng, "CĐ2 Lớp 7 • Chu kì 2",
+            `Nguyên tố có Z = ${z} nằm ở chu kì 2, nhóm nào?`,
+            `Nhóm ${group}A`,
+            ["Nhóm 1A", "Nhóm 3A", "Nhóm 7A"],
+            "",
+            "Chu kì 2 có 2 lớp electron; số electron lớp ngoài cùng là Z - 2.",
+            `Z = ${z} thuộc chu kì 2 và nhóm ${group}A.`
+          );
+        } else {
+          return makeMcq(rng, "CĐ2 Lớp 7 • Nguyên tắc sắp xếp",
+            `Các nguyên tố trong bảng tuần hoàn được sắp xếp theo chiều tăng dần của yếu tố nào?`,
+            "Điện tích hạt nhân (số proton)",
+            ["Khối lượng riêng", "Số neutron", "Bán kính nguyên tử"],
+            "",
+            "Nguyên tắc cơ bản của bảng tuần hoàn hiện đại là tăng dần điện tích hạt nhân.",
+            "Bảng tuần hoàn sắp xếp các nguyên tố theo chiều tăng dần điện tích hạt nhân."
+          );
+        }
+      }
+
+      if (topicId === "g7_t3") {
+        const mode = slot % 3;
+        if (mode === 0) {
+          return makeMcq(rng, "CĐ3 Lớp 7 • Liên kết ion",
+            `Liên kết hóa học trong phân tử NaCl (tạo bởi ion Na+ và Cl-) thuộc loại nào?`,
+            "Liên kết ion",
+            ["Liên kết cộng hóa trị không phân cực", "Liên kết cộng hóa trị phân cực", "Liên kết kim loại"],
+            "",
+            "Liên kết giữa ion dương và ion âm bằng lực hút tĩnh điện là liên kết ion.",
+            "NaCl hình thành nhờ lực hút tĩnh điện giữa ion Na+ và ion Cl- ⇒ liên kết ion."
+          );
+        } else if (mode === 1) {
+          return makeMcq(rng, "CĐ3 Lớp 7 • Quy tắc hóa trị",
+            `Áp dụng quy tắc hóa trị, công thức hóa học của hợp chất tạo bởi Mg (hóa trị II) và nhóm SO4 (hóa trị II) là:`,
+            "MgSO4",
+            ["Mg2SO4", "Mg(SO4)2", "Mg2(SO4)3"],
+            "",
+            "Cả Mg và SO4 đều có hóa trị II nên tỉ lệ chỉ số là 1 : 1.",
+            "Theo quy tắc hóa trị, công thức đúng là MgSO4."
+          );
+        } else {
+          const m = k1 * 12;
+          const mC = m * (12 / 44);
+          return makeMcq(rng, "CĐ3 Lớp 7 • Thành phần nguyên tố",
+            `Trong ${m} gam khí CO2 (M = 44 g/mol, gồm 1 nguyên tử C và 2 nguyên tử O), khối lượng nguyên tố carbon có trong lượng khí này là:`,
+            mC,
+            [m * (32 / 44), m, m * 0.5],
+            "gam",
+            "Trong 1 mol CO2 (44g) có 12g C ⇒ tỉ lệ khối lượng C trong CO2 là 12/44.",
+            `m(C) = ${m} × (12 / 44) = ${fmtNum(mC)} gam.`
+          );
+        }
+      }
+
+      if (topicId === "g8_t1") {
+        const mode = slot % 4;
+        if (mode === 0) {
+          const nGas = k1 * 0.25;
+          return makeMcq(rng, "CĐ1 Lớp 8 • Thể tích khí 24,79 L",
+            `Thể tích của ${fmtNum(nGas)} mol khí CO2 ở điều kiện chuẩn (24,79 lít/mol) là:`,
+            nGas * MOLAR_VOLUME_DKC,
+            [nGas * 22.4, nGas * 44, nGas * 24],
+            "lít",
+            `Áp dụng công thức V = n × ${MOLAR_VOLUME_DKC} (lít ở đkc).`,
+            `V = ${fmtNum(nGas)} × ${MOLAR_VOLUME_DKC} = ${fmtNum(nGas * MOLAR_VOLUME_DKC)} lít.`
+          );
+        } else if (mode === 1) {
+          const vGas = k2 * MOLAR_VOLUME_DKC;
+          return makeMcq(rng, "CĐ1 Lớp 8 • Tính số mol từ V (24,79 L)",
+            `Ở điều kiện chuẩn (24,79 lít/mol), ${fmtNum(vGas)} lít khí O2 tương ứng với bao nhiêu mol?`,
+            k2,
+            [fmtNum(vGas / 22.4), k2 * 2, fmtNum(k2 * 0.5)],
+            "mol",
+            `Số mol khí n = V / ${MOLAR_VOLUME_DKC}.`,
+            `n(O2) = ${fmtNum(vGas)} / ${MOLAR_VOLUME_DKC} = ${k2} mol.`
+          );
+        } else if (mode === 2) {
+          const mA = k1 * 10;
+          const mB = k2 * 8;
+          const mC = k3 * 5;
+          return makeMcq(rng, "CĐ1 Lớp 8 • Bảo toàn khối lượng",
+            `Cho ${mA}g chất A phản ứng hoàn toàn với ${mB}g chất B, thu được ${mC}g chất C và chất D. Khối lượng chất D tạo thành là:`,
+            mA + mB - mC,
+            [mA + mB + mC, mA + mB, mB - mC],
+            "gam",
+            "Áp dụng định luật bảo toàn khối lượng: m(A) + m(B) = m(C) + m(D).",
+            `m(D) = (${mA} + ${mB}) - ${mC} = ${fmtNum(mA + mB - mC)} gam.`
+          );
+        } else {
+          const nCaCO3 = k1 * 0.1;
+          return makeMcq(rng, "CĐ1 Lớp 8 • Khí thoát ra (24,79 L)",
+            `Nhiệt phân hoàn toàn ${fmtNum(nCaCO3 * 100)}g CaCO3 (M = 100): CaCO3 → CaO + CO2↑. Thể tích CO2 ở đkc (24,79 lít/mol) là:`,
+            nCaCO3 * MOLAR_VOLUME_DKC,
+            [nCaCO3 * 22.4, nCaCO3 * 44, nCaCO3 * 56],
+            "lít",
+            `Tính n(CaCO3) = m/100 ⇒ n(CO2) = n(CaCO3) ⇒ V = n × ${MOLAR_VOLUME_DKC}.`,
+            `n(CO2) = ${fmtNum(nCaCO3)} mol ⇒ V(CO2) = ${fmtNum(nCaCO3)} × ${MOLAR_VOLUME_DKC} = ${fmtNum(nCaCO3 * MOLAR_VOLUME_DKC)} lít.`
+          );
+        }
+      }
+
+      if (topicId === "g8_t2") {
+        const mode = slot % 3;
+        if (mode === 0) {
+          const mSolute = k1 * 5;
+          const mSolvent = k2 * 50;
+          const cPercent = (mSolute / (mSolute + mSolvent)) * 100;
+          return makeMcq(rng, "CĐ2 Lớp 8 • Nồng độ C%",
+            `Hòa tan ${mSolute}g muối vào ${mSolvent}g nước. Nồng độ phần trăm của dung dịch thu được là:`,
+            cPercent,
+            [(mSolute / mSolvent) * 100, cPercent * 0.5, 50],
+            "%",
+            "C% = [m(chất tan) / (m(chất tan) + m(nước))] × 100%.",
+            `C% = [${mSolute} / (${mSolute} + ${mSolvent})] × 100% = ${fmtNum(cPercent)}%.`
+          );
+        } else if (mode === 1) {
+          const nSolute = k1 * 0.2;
+          const vLit = k2 * 0.5;
+          return makeMcq(rng, "CĐ2 Lớp 8 • Nồng độ mol C_M",
+            `Hòa tan ${fmtNum(nSolute)} mol chất tan vào nước thu được ${fmtNum(vLit)} lít dung dịch. Nồng độ mol của dung dịch là:`,
+            nSolute / vLit,
+            [nSolute * vLit, (nSolute / vLit) * 2, vLit / nSolute],
+            "M",
+            "C_M = n / V(lít).",
+            `C_M = ${fmtNum(nSolute)} / ${fmtNum(vLit)} = ${fmtNum(nSolute / vLit)} M.`
+          );
+        } else {
+          const mWaterAdd = k1 * 100;
+          const cNew = (20 / (100 + mWaterAdd)) * 100;
+          return makeMcq(rng, "CĐ2 Lớp 8 • Pha loãng dung dịch",
+            `Thêm ${mWaterAdd}g nước vào 100g dung dịch đường 20%. Nồng độ phần trăm dung dịch sau pha loãng là:`,
+            cNew,
+            [20, cNew * 1.5, 10],
+            "%",
+            "Khối lượng chất tan giữ nguyên là 20g; khối lượng dung dịch mới là 100 + m(nước).",
+            `C% sau pha loãng = 20 / (100 + ${mWaterAdd}) × 100% = ${fmtNum(cNew)}%.`
+          );
+        }
+      }
+
+      if (topicId === "g8_t3") {
+        const mode = slot % 3;
+        if (mode === 0) {
+          const phVal = randInt(rng, 1, 6);
+          return makeMcq(rng, "CĐ3 Lớp 8 • Thang pH",
+            `Dung dịch X có giá trị pH = ${phVal}. Môi trường của dung dịch X là:`,
+            "Môi trường acid",
+            ["Môi trường base", "Môi trường trung tính", "Môi trường kiềm mạnh"],
+            "",
+            "pH < 7 là môi trường acid; pH = 7 là trung tính; pH > 7 là base.",
+            `Vì pH = ${phVal} < 7 nên dung dịch X có môi trường acid.`
+          );
+        } else if (mode === 1) {
+          return makeMcq(rng, "CĐ3 Lớp 8 • Phân loại hợp chất",
+            `Chất nào sau đây thuộc loại base tan (kiềm)?`,
+            "NaOH",
+            ["CuO", "HCl", "NaCl"],
+            "",
+            "Base gồm nguyên tử kim loại liên kết với nhóm -OH; NaOH tan tốt trong nước.",
+            "NaOH là base tan (kiềm); CuO là oxide; HCl là acid; NaCl là muối."
+          );
+        } else {
+          const nHCl = k1 * 0.1;
+          return makeMcq(rng, "CĐ3 Lớp 8 • Phản ứng trung hòa",
+            `Trung hòa vừa đủ ${fmtNum(nHCl)} mol HCl bằng dung dịch NaOH: HCl + NaOH → NaCl + H2O. Khối lượng NaCl (M = 58,5) tạo thành là:`,
+            nHCl * 58.5,
+            [nHCl * 40, nHCl * 36.5, nHCl * 98],
+            "gam",
+            "n(NaCl) = n(HCl) ⇒ m(NaCl) = n × 58,5.",
+            `m(NaCl) = ${fmtNum(nHCl)} × 58,5 = ${fmtNum(nHCl * 58.5)} gam.`
+          );
+        }
+      }
+
+      if (topicId === "g9_t1") {
+        const mode = slot % 3;
+        if (mode === 0) {
+          const nZn = k1 * 0.1;
+          return makeMcq(rng, "CĐ1 Lớp 9 • Kim loại + Acid (24,79 L)",
+            `Cho ${fmtNum(nZn)} mol Zn tác dụng hoàn toàn với dung dịch HCl dư: Zn + 2HCl → ZnCl2 + H2↑. Thể tích H2 ở đkc (24,79 lít/mol) là:`,
+            nZn * MOLAR_VOLUME_DKC,
+            [nZn * 22.4, nZn * 65, nZn * 2 * MOLAR_VOLUME_DKC],
+            "lít",
+            `n(H2) = n(Zn) ⇒ V(H2) = n(Zn) × ${MOLAR_VOLUME_DKC} (lít).`,
+            `V(H2) = ${fmtNum(nZn)} × ${MOLAR_VOLUME_DKC} = ${fmtNum(nZn * MOLAR_VOLUME_DKC)} lít.`
+          );
+        } else if (mode === 1) {
+          return makeMcq(rng, "CĐ1 Lớp 9 • Đẩy kim loại",
+            `Kim loại nào đẩy được Cu ra khỏi dung dịch CuSO4 nhưng không phản ứng mạnh kiểu K/Na với nước?`,
+            "Fe hoặc Zn",
+            ["Ag hoặc Au", "K hoặc Na", "Pt hoặc Hg"],
+            "",
+            "Kim loại đứng trước Cu trong dãy hoạt động hóa học (trừ K, Na, Ca...) đẩy được Cu.",
+            "Fe và Zn đứng trước Cu nên đẩy được Cu ra khỏi dung dịch CuSO4."
+          );
+        } else {
+          const nFe = k1 * 0.1;
+          return makeMcq(rng, "CĐ1 Lớp 9 • Phản ứng với muối",
+            `Ngâm thanh Fe vào dung dịch CuSO4 dư, sau phản ứng có ${fmtNum(nFe)} mol Fe phản ứng. Khối lượng Cu bám vào thanh sắt là:`,
+            nFe * 64,
+            [nFe * 56, nFe * 8, nFe * 160],
+            "gam",
+            "Fe + CuSO4 → FeSO4 + Cu ⇒ n(Cu) = n(Fe) phản ứng.",
+            `m(Cu) = ${fmtNum(nFe)} × 64 = ${fmtNum(nFe * 64)} gam.`
+          );
+        }
+      }
+
+      if (topicId === "g9_t2") {
+        const mode = slot % 3;
+        if (mode === 0) {
+          const nC2H4 = k1 * 0.1;
+          return makeMcq(rng, "CĐ2 Lớp 9 • Alkene cộng Br2",
+            `Cho ${fmtNum(nC2H4)} mol ethylene (C2H4) phản ứng hoàn toàn với dung dịch Br2 (M = 160): C2H4 + Br2 → C2H4Br2. Khối lượng Br2 phản ứng là:`,
+            nC2H4 * 160,
+            [nC2H4 * 80, nC2H4 * 320, nC2H4 * 28],
+            "gam",
+            "Tỉ lệ mol phản ứng C2H4 : Br2 là 1 : 1.",
+            `m(Br2) = ${fmtNum(nC2H4)} × 160 = ${fmtNum(nC2H4 * 160)} gam.`
+          );
+        } else if (mode === 1) {
+          const nCH4 = k1 * 0.2;
+          return makeMcq(rng, "CĐ2 Lớp 9 • Đốt cháy CH4 (24,79 L)",
+            `Đốt cháy hoàn toàn ${fmtNum(nCH4)} mol CH4: CH4 + 2O2 → CO2 + 2H2O. Thể tích O2 cần dùng ở đkc (24,79 lít/mol) là:`,
+            2 * nCH4 * MOLAR_VOLUME_DKC,
+            [nCH4 * MOLAR_VOLUME_DKC, 2 * nCH4 * 22.4, nCH4 * 16],
+            "lít",
+            `n(O2) = 2 × n(CH4) ⇒ V(O2) = 2 × n(CH4) × ${MOLAR_VOLUME_DKC}.`,
+            `V(O2) = 2 × ${fmtNum(nCH4)} × ${MOLAR_VOLUME_DKC} = ${fmtNum(2 * nCH4 * MOLAR_VOLUME_DKC)} lít.`
+          );
+        } else {
+          return makeMcq(rng, "CĐ2 Lớp 9 • Nhận biết Alkene",
+            `Thuốc thử thường dùng để phân biệt khí ethylene (C2H4) với khí methane (CH4) là:`,
+            "Dung dịch bromine (nước bromine)",
+            ["Quỳ tím ẩm", "Dung dịch NaCl", "Khí oxygen"],
+            "",
+            "Ethylene có liên kết đôi C=C nên làm nhạt màu/mất màu dung dịch bromine.",
+            "Ethylene làm mất màu dung dịch bromine còn methane không phản ứng ở điều kiện thường."
+          );
+        }
+      }
+
+      if (topicId === "g9_t3") {
+        const mode = slot % 3;
+        if (mode === 0) {
+          const nAcid = k1 * 0.2;
+          return makeMcq(rng, "CĐ3 Lớp 9 • Ester hóa",
+            `Đun nóng ${fmtNum(nAcid)} mol CH3COOH với C2H5OH dư (xúc tác H2SO4 đặc), hiệu suất 80%. Khối lượng ester CH3COOC2H5 (M = 88) thu được là:`,
+            nAcid * 0.8 * 88,
+            [nAcid * 88, nAcid * 60, nAcid * 46],
+            "gam",
+            "m(ester) = n(CH3COOH) × H × M(CH3COOC2H5).",
+            `m(CH3COOC2H5) = ${fmtNum(nAcid)} × 0,8 × 88 = ${fmtNum(nAcid * 0.8 * 88)} gam.`
+          );
+        } else if (mode === 1) {
+          const nGlu = k1 * 0.1;
+          return makeMcq(rng, "CĐ3 Lớp 9 • Tráng bạc glucose",
+            `Cho ${fmtNum(nGlu)} mol glucose phản ứng hoàn toàn với lượng dư AgNO3/NH3, đun nóng thu được bao nhiêu gam Ag (M = 108)?`,
+            2 * nGlu * 108,
+            [nGlu * 108, 4 * nGlu * 108, nGlu * 180],
+            "gam",
+            "1 mol glucose tạo tối đa 2 mol Ag khi phản ứng tráng bạc.",
+            `m(Ag) = 2 × ${fmtNum(nGlu)} × 108 = ${fmtNum(2 * nGlu * 108)} gam.`
+          );
+        } else {
+          return makeMcq(rng, "CĐ3 Lớp 9 • Nhận biết tinh bột",
+            `Chất nào dưới đây tạo hợp chất có màu xanh tím đặc trưng khi nhỏ dung dịch iodine vào?`,
+            "Tinh bột",
+            ["Glucose", "Ethanol", "Acetic acid"],
+            "",
+            "Phản ứng đặc trưng của tinh bột với iodine tạo màu xanh tím.",
+            "Tinh bột tác dụng với iodine tạo phức màu xanh tím đặc trưng."
+          );
+        }
+      }
+
+      if (topicId === "inorganic") {
+        const mode = slot % 4;
+        const mMol = k1 * 0.1;
+        if (mode === 0) {
+          return makeMcq(rng, `Chuyên Vô cơ • Câu ${slot + 1}`,
+            `Nhiệt phân hoàn toàn ${fmtNum(mMol * 84)} gam NaHCO3 (M = 84): 2NaHCO3 → Na2CO3 + CO2 + H2O. Thể tích CO2 ở đkc (24,79 lít/mol) là:`,
+            0.5 * mMol * MOLAR_VOLUME_DKC,
+            [mMol * MOLAR_VOLUME_DKC, 0.5 * mMol * 22.4, mMol * 106],
+            "lít",
+            `n(NaHCO3) = ${fmtNum(mMol)} mol ⇒ n(CO2) = 0,5 × ${fmtNum(mMol)} mol ⇒ nhân với ${MOLAR_VOLUME_DKC}.`,
+            `n(CO2) = ${fmtNum(0.5 * mMol)} mol ⇒ V(CO2) = ${fmtNum(0.5 * mMol * MOLAR_VOLUME_DKC)} lít.`
+          );
+        } else if (mode === 1) {
+          return makeMcq(rng, `Chuyên Vô cơ • Câu ${slot + 1}`,
+            `Cho ${fmtNum(mMol)} mol AlCl3 tác dụng với dung dịch NaOH dư đến khi kết tủa tan hoàn toàn, thu được dung dịch chứa muối NaAlO2 (M = 82). Khối lượng NaAlO2 là:`,
+            mMol * 82,
+            [mMol * 78, mMol * 133.5, mMol * 164],
+            "gam",
+            "AlCl3 + 4NaOH (dư) → NaAlO2 + 3NaCl + 2H2O ⇒ n(NaAlO2) = n(AlCl3).",
+            `m(NaAlO2) = ${fmtNum(mMol)} × 82 = ${fmtNum(mMol * 82)} gam.`
+          );
+        } else if (mode === 2) {
+          const eff = randInt(rng, 70, 90);
+          const mFe = 2 * mMol * (eff / 100) * 56;
+          return makeMcq(rng, `Chuyên Vô cơ • Câu ${slot + 1}`,
+            `Thực hiện phản ứng nhiệt nhôm hoàn toàn ${fmtNum(mMol * 160)} gam Fe2O3 (M = 160) với Al dư, hiệu suất ${eff}%. Khối lượng Fe thu được là:`,
+            mFe,
+            [2 * mMol * 56, mMol * 56, mFe * 1.15],
+            "gam",
+            "Fe2O3 + 2Al → 2Fe + Al2O3 ⇒ n(Fe) = 2 × n(Fe2O3) × hiệu suất.",
+            `m(Fe) = 2 × ${fmtNum(mMol)} × ${eff}% × 56 = ${fmtNum(mFe)} gam.`
+          );
+        } else {
+          return makeMcq(rng, `Chuyên Vô cơ • Câu ${slot + 1}`,
+            `Đốt cháy hoàn toàn ${fmtNum(mMol * 120)} gam FeS2 (M = 120) trong O2 dư: 4FeS2 + 11O2 → 2Fe2O3 + 8SO2. Thể tích SO2 ở đkc (24,79 lít/mol) là:`,
+            2 * mMol * MOLAR_VOLUME_DKC,
+            [mMol * MOLAR_VOLUME_DKC, 0.5 * mMol * 160, 2 * mMol * 22.4],
+            "lít",
+            `n(FeS2) = ${fmtNum(mMol)} mol ⇒ n(SO2) = 2 × n(FeS2) ⇒ V = n(SO2) × ${MOLAR_VOLUME_DKC}.`,
+            `V(SO2) = 2 × ${fmtNum(mMol)} × ${MOLAR_VOLUME_DKC} = ${fmtNum(2 * mMol * MOLAR_VOLUME_DKC)} lít.`
+          );
+        }
+      }
+
+      const mode = slot % 4;
+      const mMol = k1 * 0.1;
+      if (mode === 0) {
+        return makeMcq(rng, `Chuyên Hữu cơ • Câu ${slot + 1}`,
+          `Thủy phân hoàn toàn ${fmtNum(mMol * 342)} gam saccharose (M = 342) rồi cho toàn bộ sản phẩm tráng bạc dư. Khối lượng Ag (M = 108) tạo thành là:`,
+          4 * mMol * 108,
+          [2 * mMol * 108, mMol * 108, 3 * mMol * 108],
+          "gam",
+          "1 mol saccharose thủy phân cho 1 glucose + 1 fructose ⇒ tráng bạc thu được 4 mol Ag.",
+          `m(Ag) = 4 × ${fmtNum(mMol)} × 108 = ${fmtNum(4 * mMol * 108)} gam.`
+        );
+      } else if (mode === 1) {
+        return makeMcq(rng, `Chuyên Hữu cơ • Câu ${slot + 1}`,
+          `Cho ${fmtNum(mMol * 75)} gam glycine (H2N-CH2-COOH, M = 75) phản ứng vừa đủ với NaOH. Khối lượng muối khan thu được là:`,
+          mMol * 97,
+          [mMol * 111.5, mMol * 75, mMol * 89],
+          "gam",
+          "H2N-CH2-COOH + NaOH → H2N-CH2-COONa + H2O (M muối = 97).",
+          `m(muối) = ${fmtNum(mMol)} × 97 = ${fmtNum(mMol * 97)} gam.`
+        );
+      } else if (mode === 2) {
+        const eff = randInt(rng, 70, 90);
+        const mNitro = mMol * (eff / 100) * 123;
+        return makeMcq(rng, `Chuyên Hữu cơ • Câu ${slot + 1}`,
+          `Cho ${fmtNum(mMol * 78)} gam benzene (M = 78) tác dụng với HNO3 đặc/H2SO4 đặc, hiệu suất ${eff}%. Khối lượng nitrobenzene (C6H5NO2, M = 123) tạo thành là:`,
+          mNitro,
+          [mMol * 123, mMol * 78, mNitro * 0.8],
+          "gam",
+          "C6H6 + HNO3 → C6H5NO2 + H2O ⇒ m = n(benzene) × hiệu suất × 123.",
+          `m(C6H5NO2) = ${fmtNum(mMol)} × ${eff}% × 123 = ${fmtNum(mNitro)} gam.`
+        );
+      } else {
+        return makeMcq(rng, `Chuyên Hữu cơ • Câu ${slot + 1}`,
+          `Đốt cháy hoàn toàn ${fmtNum(mMol)} mol hydrocarbon no mạch hở X thu được CO2 và H2O. Thể tích CO2 ở đkc (24,79 lít/mol) khi đốt ${fmtNum(mMol)} mol CH4 là:`,
+          mMol * MOLAR_VOLUME_DKC,
+          [2 * mMol * MOLAR_VOLUME_DKC, mMol * 22.4, mMol * 44],
+          "lít",
+          `CH4 + 2O2 → CO2 + 2H2O ⇒ n(CO2) = n(CH4) ⇒ V(CO2) = n × ${MOLAR_VOLUME_DKC}.`,
+          `V(CO2) = ${fmtNum(mMol)} × ${MOLAR_VOLUME_DKC} = ${fmtNum(mMol * MOLAR_VOLUME_DKC)} lít.`
+        );
+      }
+    }
+
+    function buildUniqueQuestions(topicId, seed) {
+      const cfg = findTopicConfig(topicId);
+      const total = cfg ? cfg.count : 50;
+      const usedPrompts = new Set();
+      const list = [];
+      for (let i = 0; i < total; i++) {
+        const q = generateTopicQuestion(topicId, seed, i, usedPrompts);
+        list.push({ index: i, ...q });
+      }
+      return list;
+    }
+
+    function ensureTopicState(topicId) {
+      const cfg = findTopicConfig(topicId);
+      const total = cfg ? cfg.count : 50;
+      const dur = cfg ? cfg.duration : PRACTICE_SECONDS;
+
+      if (!store.topics[topicId]) {
+        store.topics[topicId] = {
+          seed: Math.floor(Math.random() * 899999) + 100000,
+          questions: null,
+          answers: {},
+          currentIndex: 0,
+          remainingSeconds: dur,
+          isPaused: false,
+          isSubmitted: false,
+          score: null
+        };
+      }
+      const st = store.topics[topicId];
+      if (!Array.isArray(st.questions) || st.questions.length !== total) {
+        st.questions = buildUniqueQuestions(topicId, st.seed);
+      }
+      if (typeof st.currentIndex !== "number" || st.currentIndex < 0 || st.currentIndex >= total) {
+        st.currentIndex = 0;
+      }
+      if (!st.answers || typeof st.answers !== "object") {
+        st.answers = {};
+      }
+      return st;
+    }
+
+    function updateHud() {
+      document.getElementById("hudXp").textContent = store.xp.toLocaleString("vi-VN");
+      document.getElementById("hudStreak").textContent = currentUser ? store.streak : 0;
+      document.getElementById("hudMaxStreak").textContent = currentUser ? Math.max(store.maxStreak || 0, store.streak || 0) : 0;
+
+      const grade = getActiveGrade();
+      const allowedTopics = [
+        ...(GRADES_DATA[grade]?.topics || []),
+        ...(grade === "9" ? SPECIAL_TOPICS : [])
+      ];
+      let done = 0;
+      allowedTopics.forEach((cfg) => {
+        if (store.topics[cfg.id]?.isSubmitted) done += 1;
+      });
+      document.getElementById("hudCompleted").textContent = `${done}/${allowedTopics.length}`;
+
+      const accNameEl = document.getElementById("hudAccountName");
+      if (currentUser) {
+        const acc = getAccountsDB()[currentUser];
+        accNameEl.textContent = acc ? `${acc.fullName} (Khối ${acc.grade})` : currentUser;
+      } else {
+        accNameEl.textContent = "Chưa đăng nhập";
+      }
+    }
+
+    // =========================================================================
+    // ĐIỀU HƯỚNG LOBBY & PHÒNG THI
+    // =========================================================================
+    let currentScreen = "home";
+    let selectedTheoryTopic = null;
+
+    function renderLobby() {
+      document.getElementById("lobbyView").classList.remove("hidden");
+      document.getElementById("examView").classList.add("hidden");
+      stopTimer();
+
+      const guestBanner = document.getElementById("guestNoticeBanner");
+      guestBanner.classList.toggle("hidden", Boolean(currentUser));
+
+      const area = document.getElementById("gradeContentArea");
+      area.innerHTML = "";
+
+      const grade = getActiveGrade();
+      const gradeData = GRADES_DATA[grade];
+
+      const crumb = (label = "") =>
+        `<div class="crumb-row"><button type="button" id="goHome">← Trang chủ khối ${grade}</button>${label ? `<strong>${label}</strong>` : ""}</div>`;
+      const bindHome = () =>
+        document.getElementById("goHome")?.addEventListener("click", () => {
+          currentScreen = "home";
+          selectedTheoryTopic = null;
+          renderLobby();
+        });
+
+      if (currentScreen === "home") {
+        area.innerHTML = `
+          <section class="welcome-panel">
+            <h2>${currentUser ? `KHỐI ${grade} — ${escapeHtml(gradeData?.title || "")}` : "CHƯA ĐĂNG NHẬP — CHỈ CÓ CHỨC NĂNG LÝ THUYẾT"}</h2>
+            <p>${currentUser ? escapeHtml(gradeData?.subtitle || "") : "Vui lòng đăng nhập hoặc đăng ký tài khoản theo khối để mở chức năng ôn tập và tích lũy chuỗi (≥ 3) lên bảng xếp hạng."}</p>
+          </section>
+          <div class="mode-choice-grid">
+            <article class="choice-card">
+              <div>
+                <h3>📘 HỌC LÝ THUYẾT (KHỐI ${grade})</h3>
+                <p>Xem kiến thức trọng tâm từng chủ đề SGK khối ${grade} và ví dụ minh họa.</p>
+              </div>
+              <button type="button" id="chooseTheory">Vào học lý thuyết →</button>
+            </article>
+            ${currentUser ? `
+              <article class="choice-card">
+                <div>
+                  <h3>📝 ÔN TẬP CHỦ ĐỀ (KHỐI ${grade})</h3>
+                  <p>Làm đề trắc nghiệm đúng chủ đề khối ${grade}, có gợi ý làm bài, chuẩn 24,79 lít/mol.</p>
+                </div>
+                <button type="button" id="choosePractice">Vào ôn tập →</button>
+              </article>
+              ${grade === "9" ? `
+                <article class="choice-card special">
+                  <div>
+                    <h3>🏆 ÔN THI CHUYÊN HÓA (KHỐI 9)</h3>
+                    <p>Ngân hàng câu hỏi không trùng lặp Hóa vô cơ &amp; Hóa hữu cơ dành riêng cho tài khoản Khối 9.</p>
+                  </div>
+                  <button type="button" id="chooseSpecial">Vào ôn thi chuyên →</button>
+                </article>
+              ` : ""}
+            ` : ""}
+          </div>
+        `;
+
+        document.getElementById("chooseTheory")?.addEventListener("click", () => {
+          currentScreen = "theory-list";
+          renderLobby();
+        });
+        document.getElementById("choosePractice")?.addEventListener("click", () => {
+          if (!currentUser) return openAccountModal("login");
+          currentScreen = "practice-list";
+          renderLobby();
+        });
+        document.getElementById("chooseSpecial")?.addEventListener("click", () => {
+          if (!currentUser || grade !== "9") return;
+          currentScreen = "special-list";
+          renderLobby();
+        });
+      } else if (currentScreen === "theory-list") {
+        area.innerHTML = `
+          ${crumb(`KHỐI ${grade} · HỌC LÝ THUYẾT`)}
+          <div class="practice-grid">
+            ${(gradeData?.topics || []).map((t) => `
+              <article class="topic-select-card">
+                <h3>${escapeHtml(t.name)}</h3>
+                <p class="practice-desc">${escapeHtml(t.examDesc || "")}</p>
+                <button type="button" class="btn-primary" style="margin-top:14px; width:100%;" data-theory="${t.id}">Xem toàn bộ kiến thức →</button>
+              </article>
+            `).join("")}
+          </div>
+        `;
+        bindHome();
+        area.querySelectorAll("[data-theory]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            selectedTheoryTopic = btn.dataset.theory;
+            currentScreen = "theory-detail";
+            renderLobby();
+          })
+        );
+      } else if (currentScreen === "theory-detail") {
+        const topic = gradeData?.topics.find((t) => t.id === selectedTheoryTopic);
+        if (!topic) {
+          currentScreen = "theory-list";
+          return renderLobby();
+        }
+        area.innerHTML = `
+          ${crumb(`KHỐI ${grade} · ${escapeHtml(topic.name)}`)}
+          <section class="welcome-panel">
+            <h2>${escapeHtml(topic.name)}</h2>
+            <p>Học từ nền tảng, giải thích thuật ngữ, công thức, ví dụ từng bước và phần ghi nhớ; phù hợp cả khi bạn đang học lại từ đầu. Nội dung trọng tâm được trình bày theo chủ đề.</p>
+          </section>
+          ${(() => {
+            const guide = BEGINNER_GUIDES[topic.id];
+            return guide ? `
+              <section class="beginner-guide">
+                <h3>📘 Học từ con số 0 – dành cho người mất gốc</h3>
+                <p>${escapeHtml(guide.intro)}</p>
+                <ol>${guide.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+                <div class="beginner-worked"><span class="guide-label">Ví dụ giải thích từng bước</span>${escapeHtml(guide.worked)}</div>
+                <div class="beginner-remember"><span class="guide-label">Ghi nhớ nhanh</span>${escapeHtml(guide.remember)}</div>
+              </section>
+            ` : "";
+          })()}
+          <div class="knowledge-full-list">
+            ${(topic.knowledgeSections || []).map((sec) => `
+              <article class="k-chapter-card">
+                <h3 style="color:#065f46;margin-bottom:12px">${escapeHtml(sec.heading)}</h3>
+                <ul class="k-sub-list">
+                  ${(sec.points || []).map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
+                </ul>
+                ${sec.example ? `
+                  <div class="theory-example">
+                    <strong>Ví dụ &amp; Ghi nhớ áp dụng</strong>
+                    ${escapeHtml(sec.example)}
+                  </div>
+                ` : ""}
+              </article>
+            `).join("")}
+          </div>
+          ${currentUser ? `<button type="button" class="btn-primary" id="practiceThisTopic">Luyện tập chủ đề này →</button>` : ""}
+        `;
+        bindHome();
+        document.getElementById("practiceThisTopic")?.addEventListener("click", () => openTopic(topic.id));
+      } else if (currentScreen === "practice-list") {
+        if (!currentUser) {
+          currentScreen = "home";
+          return renderLobby();
+        }
+        area.innerHTML = `
+          ${crumb(`KHỐI ${grade} · ÔN TẬP`)}
+          <section class="welcome-panel">
+            <h2>ÔN TẬP CHỦ ĐỀ KHỐI ${grade}</h2>
+            <p>Mỗi chủ đề gồm các câu hỏi riêng biệt, không trùng lặp; bộ số liệu chỉ đổi khi bạn bấm Đổi số liệu mới hoặc Làm lại.</p>
+          </section>
+          <div class="practice-grid">
+            ${(gradeData?.topics || []).map((t) => {
+              const st = store.topics[t.id] || {};
+              return `
+                <article class="practice-card">
+                  <div>
+                    <h3>${escapeHtml(t.name)}</h3>
+                    <p class="practice-desc">${escapeHtml(t.examDesc || "")}</p>
+                    <p class="practice-status">${st.isSubmitted ? `Đã nộp · Điểm ${st.score}/10` : `${Object.keys(st.answers || {}).length}/${t.count} câu đã trả lời · ${t.count} câu`}</p>
+                  </div>
+                  <button type="button" class="btn-primary" style="width:100%;" data-practice="${t.id}">Bắt đầu ôn tập →</button>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        `;
+        bindHome();
+        area.querySelectorAll("[data-practice]").forEach((btn) =>
+          btn.addEventListener("click", () => openTopic(btn.dataset.practice))
+        );
+      } else if (currentScreen === "special-list") {
+        if (!currentUser || grade !== "9") {
+          currentScreen = "home";
+          return renderLobby();
+        }
+        area.innerHTML = `
+          ${crumb("KHỐI 9 · ÔN THI CHUYÊN HÓA")}
+          <section class="welcome-panel">
+            <h2>ÔN THI CHUYÊN HÓA 9 → 10</h2>
+            <p>150 câu Hóa vô cơ và 150 câu Hóa hữu cơ độc lập, không câu nào giống nhau trong cùng bộ đề.</p>
+          </section>
+          <div class="topics-grid">
+            ${SPECIAL_TOPICS.map((t) => `
+              <article class="topic-card">
+                <div>
+                  <h3>${escapeHtml(t.name)}</h3>
+                  <p class="topic-desc">${escapeHtml(t.desc)}</p>
+                </div>
+                <button type="button" class="btn-primary" style="width:100%;" data-special="${t.id}">Làm đề ${t.count} câu →</button>
+              </article>
+            `).join("")}
+          </div>
+        `;
+        bindHome();
+        area.querySelectorAll("[data-special]").forEach((btn) =>
+          btn.addEventListener("click", () => openTopic(btn.dataset.special))
+        );
+      }
+
+      renderLeaderboardInto(document.getElementById("homeLeaderboardSection"));
+      updateHud();
+    }
+
+    function regenerateTopic(topicId, stayInExam) {
+      const cfg = findTopicConfig(topicId);
+      const dur = cfg ? cfg.duration : PRACTICE_SECONDS;
+      const nextSeed = Math.floor(Math.random() * 899999) + 100000;
+      store.topics[topicId] = {
+        seed: nextSeed,
+        questions: buildUniqueQuestions(topicId, nextSeed),
+        answers: {},
+        currentIndex: 0,
+        remainingSeconds: dur,
+        isPaused: false,
+        isSubmitted: false,
+        score: null
+      };
+      showHintForCurrentQuestion = false;
+      saveStore();
+      if (stayInExam) {
+        renderExam();
+        startTimerIfNeeded();
+      } else {
+        renderLobby();
+      }
+    }
+
+    function openTopic(topicId) {
+      if (!currentUser) {
+        openAccountModal("login");
+        return;
+      }
+      const cfg = findTopicConfig(topicId);
+      const activeGrade = getActiveGrade();
+      if (!cfg || String(cfg.grade) !== activeGrade) {
+        currentScreen = "home";
+        renderLobby();
+        return;
+      }
+      ensureTopicState(topicId);
+      store.activeTopicId = topicId;
+      showHintForCurrentQuestion = false;
+      saveStore();
+      document.getElementById("lobbyView").classList.add("hidden");
+      document.getElementById("examView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderExam();
+      startTimerIfNeeded();
+    }
+
+    function renderExam() {
+      const tid = store.activeTopicId;
+      const cfg = findTopicConfig(tid);
+      if (!cfg || !currentUser || String(cfg.grade) !== getActiveGrade()) {
+        store.activeTopicId = null;
+        return renderLobby();
+      }
+      const st = ensureTopicState(tid);
+      const total = cfg.count;
+
+      document.getElementById("examTopicTitle").textContent = cfg.name;
+      document.getElementById("examSubInfo").textContent = `Mã đề #${st.seed} • ${total} câu • Thời gian ${Math.round(cfg.duration / 60)} phút • đkc: 24,79 L/mol`;
+      document.getElementById("navMapTitle").textContent = `Bản đồ ${total} câu hỏi`;
+
+      const timerEl = document.getElementById("timerDisplay");
+      timerEl.textContent = formatHMS(st.remainingSeconds);
+      timerEl.classList.toggle("paused", Boolean(st.isPaused && !st.isSubmitted));
+
+      const pauseBtn = document.getElementById("btnTogglePause");
+      pauseBtn.textContent = st.isPaused ? "Tiếp tục làm" : "Tạm dừng";
+      pauseBtn.disabled = Boolean(st.isSubmitted);
+
+      document.getElementById("btnSubmitExam").disabled = Boolean(st.isPaused || st.isSubmitted);
+      document.getElementById("btnRegenCurrent").disabled = Boolean(st.isPaused);
+      document.getElementById("btnBackLobby").disabled = Boolean(st.isPaused);
+
+      document.getElementById("pauseOverlay").classList.toggle("hidden", !(st.isPaused && !st.isSubmitted));
+
+      const resBanner = document.getElementById("resultBanner");
+      if (st.isSubmitted) {
+        resBanner.classList.remove("hidden");
+        const correctCount = st.questions.reduce(
+          (acc, q) => acc + (st.answers[q.index] === q.answerKey ? 1 : 0),
+          0
+        );
+        resBanner.innerHTML = `
+          <div>
+            <div style="font-size:0.88rem; color:var(--muted);">Kết quả hoàn thành (${total} câu)</div>
+            <div class="score-big">${st.score} / 10 điểm</div>
+            <div style="font-size:0.9rem; color:var(--muted);">Đúng ${correctCount}/${total} câu • Đã cộng +${correctCount * 15} XP • Kỷ lục chuỗi: ${Math.max(store.maxStreak || 0, store.streak || 0)}</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="hud-rank-btn" onclick="document.getElementById('btnOpenLeaderboard').click()">🏆 Bảng Xếp Hạng</button>
+            <button type="button" class="btn-primary" id="btnRetryNewSeed">Làm lại</button>
+          </div>
+        `;
+        document.getElementById("btnRetryNewSeed").addEventListener("click", () => regenerateTopic(tid, true));
+      } else {
+        resBanner.classList.add("hidden");
+      }
+
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function renderQuestion() {
+      const tid = store.activeTopicId;
+      const cfg = findTopicConfig(tid);
+      if (!cfg) return;
+      const st = ensureTopicState(tid);
+      const total = cfg.count;
+      const q = st.questions[st.currentIndex];
+      const userAns = st.answers[q.index];
+
+      document.getElementById("qNumber").textContent = `Câu ${q.index + 1} / ${total}`;
+      document.getElementById("qTypeTag").textContent = q.tag;
+      document.getElementById("qPrompt").textContent = q.prompt;
+      document.getElementById("qProgressText").textContent = `Đã trả lời: ${Object.keys(st.answers).length}/${total}`;
+
+      const hintBox = document.getElementById("qHintBox");
+      if (showHintForCurrentQuestion && !st.isPaused) {
+        hintBox.classList.remove("hidden");
+        hintBox.innerHTML = `<strong>💡 Gợi ý làm bài:</strong> ${escapeHtml(q.hint || "Đọc kĩ dữ kiện và áp dụng công thức/tính chất đúng với chủ đề.")}`;
+      } else {
+        hintBox.classList.add("hidden");
+      }
+
+      const optionsWrap = document.getElementById("qOptions");
+      optionsWrap.innerHTML = "";
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        if (userAns === opt.key) btn.classList.add("selected");
+
+        if (st.isSubmitted) {
+          if (opt.key === q.answerKey) btn.classList.add("correct");
+          else if (userAns === opt.key && opt.key !== q.answerKey) btn.classList.add("wrong");
+        }
+
+        btn.disabled = Boolean(st.isPaused || st.isSubmitted);
+        btn.innerHTML = `<span class="opt-key">${opt.key}.</span><span>${escapeHtml(opt.text)}</span>`;
+
+        btn.addEventListener("click", () => {
+          if (st.isPaused || st.isSubmitted || !currentUser) return;
+          const prevAns = st.answers[q.index];
+          st.answers[q.index] = opt.key;
+          if (!prevAns) {
+            if (opt.key === q.answerKey) {
+              store.streak += 1;
+              if (store.streak > (store.maxStreak || 0)) {
+                store.maxStreak = store.streak;
+              }
+              if (store.maxStreak >= 3 && !store.rankedAt) {
+                store.rankedAt = Date.now();
+              }
+              store.xp += 25 + Math.min(store.streak * 2, 30);
+            } else {
+              store.streak = 0;
+              store.xp += 5;
+            }
+          }
+          saveStore();
+          renderQuestion();
+          renderNavGrid();
+        });
+
+        optionsWrap.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("qExplanation");
+      if (st.isSubmitted) {
+        expBox.classList.remove("hidden");
+        expBox.innerHTML = `<strong>Đáp án đúng: ${q.answerKey}</strong> — ${escapeHtml(q.explanation)}`;
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      document.getElementById("btnPrevQ").disabled = Boolean(st.isPaused || st.currentIndex === 0);
+      document.getElementById("btnNextQ").disabled = Boolean(st.isPaused || st.currentIndex === total - 1);
+      document.getElementById("btnToggleHint").disabled = Boolean(st.isPaused);
+    }
+
+    function renderNavGrid() {
+      const tid = store.activeTopicId;
+      const cfg = findTopicConfig(tid);
+      if (!cfg) return;
+      const st = ensureTopicState(tid);
+      const grid = document.getElementById("qNavGrid");
+      grid.innerHTML = "";
+
+      st.questions.forEach((q) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-nav-btn";
+        btn.textContent = String(q.index + 1);
+
+        if (q.index === st.currentIndex) btn.classList.add("current");
+        if (st.answers[q.index]) btn.classList.add("answered");
+
+        if (st.isSubmitted) {
+          if (st.answers[q.index] === q.answerKey) btn.classList.add("is-ok");
+          else btn.classList.add("is-bad");
+        }
+
+        btn.disabled = Boolean(st.isPaused);
+        btn.addEventListener("click", () => {
+          if (st.isPaused) return;
+          st.currentIndex = q.index;
+          showHintForCurrentQuestion = false;
+          saveStore();
+          renderQuestion();
+          renderNavGrid();
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimerIfNeeded() {
+      stopTimer();
+      const tid = store.activeTopicId;
+      if (!tid) return;
+      const st = store.topics[tid];
+      if (!st || st.isPaused || st.isSubmitted) return;
+
+      timerInterval = setInterval(() => {
+        const cur = store.topics[store.activeTopicId];
+        if (!cur || cur.isPaused || cur.isSubmitted) {
+          stopTimer();
+          return;
+        }
+        cur.remainingSeconds = Math.max(0, cur.remainingSeconds - 1);
+        const timerEl = document.getElementById("timerDisplay");
+        if (timerEl) timerEl.textContent = formatHMS(cur.remainingSeconds);
+
+        if (cur.remainingSeconds <= 0) {
+          stopTimer();
+          submitCurrentTopic();
+        } else if (cur.remainingSeconds % 5 === 0) {
+          saveStore();
+        }
+      }, 1000);
+    }
+
+    function togglePause() {
+      const tid = store.activeTopicId;
+      if (!tid) return;
+      const st = store.topics[tid];
+      if (!st || st.isSubmitted) return;
+
+      st.isPaused = !st.isPaused;
+      if (st.isPaused) stopTimer();
+      else startTimerIfNeeded();
+      saveStore();
+      renderExam();
+    }
+
+    function submitCurrentTopic() {
+      const tid = store.activeTopicId;
+      const cfg = findTopicConfig(tid);
+      if (!tid || !cfg) return;
+      const st = store.topics[tid];
+      if (!st || st.isPaused || st.isSubmitted) return;
+
+      stopTimer();
+      let correct = 0;
+      st.questions.forEach((q) => {
+        if (st.answers[q.index] === q.answerKey) correct += 1;
+      });
+      st.isSubmitted = true;
+      st.score = Number(((correct / cfg.count) * 10).toFixed(2));
+      store.xp += correct * 15;
+      saveStore();
+      renderExam();
+    }
+
+    document.getElementById("btnToggleHint").addEventListener("click", () => {
+      const st = store.topics[store.activeTopicId];
+      if (!st || st.isPaused) return;
+      showHintForCurrentQuestion = !showHintForCurrentQuestion;
+      renderQuestion();
+    });
+
+    document.getElementById("btnTogglePause").addEventListener("click", togglePause);
+    document.getElementById("btnResumeFromOverlay").addEventListener("click", () => {
+      const tid = store.activeTopicId;
+      if (tid && store.topics[tid]?.isPaused) togglePause();
+    });
+
+    document.getElementById("btnPrevQ").addEventListener("click", () => {
+      const st = store.topics[store.activeTopicId];
+      if (!st || st.isPaused || st.currentIndex <= 0) return;
+      st.currentIndex -= 1;
+      showHintForCurrentQuestion = false;
+      saveStore();
+      renderQuestion();
+      renderNavGrid();
+    });
+
+    document.getElementById("btnNextQ").addEventListener("click", () => {
+      const cfg = findTopicConfig(store.activeTopicId);
+      const st = store.topics[store.activeTopicId];
+      if (!st || !cfg || st.isPaused || st.currentIndex >= cfg.count - 1) return;
+      st.currentIndex += 1;
+      showHintForCurrentQuestion = false;
+      saveStore();
+      renderQuestion();
+      renderNavGrid();
+    });
+
+    document.getElementById("btnSubmitExam").addEventListener("click", () => {
+      const cfg = findTopicConfig(store.activeTopicId);
+      const st = store.topics[store.activeTopicId];
+      if (!st || !cfg || st.isPaused || st.isSubmitted) return;
+      const answered = Object.keys(st.answers).length;
+      if (answered < cfg.count) {
+        const ok = confirm(`Bạn mới trả lời ${answered}/${cfg.count} câu. Xác nhận nộp bài?`);
+        if (!ok) return;
+      }
+      submitCurrentTopic();
+    });
+
+    document.getElementById("btnRegenCurrent").addEventListener("click", () => {
+      const tid = store.activeTopicId;
+      if (!tid || store.topics[tid]?.isPaused) return;
+      if (confirm("Đổi bộ số liệu mới cho đề này? Câu hỏi sẽ không trùng nhau và tiến độ hiện tại của đề sẽ được tạo lại.")) {
+        regenerateTopic(tid, true);
+      }
+    });
+
+    document.getElementById("btnBackLobby").addEventListener("click", () => {
+      const tid = store.activeTopicId;
+      if (tid && store.topics[tid]?.isPaused) return;
+      stopTimer();
+      store.activeTopicId = null;
+      saveStore();
+      renderLobby();
+    });
+
+    document.getElementById("btnResetAllData").addEventListener("click", () => {
+      const grade = getActiveGrade();
+      const label = currentUser ? `tài khoản @${currentUser}` : "dữ liệu tạm";
+      if (confirm(`Xóa toàn bộ dữ liệu làm bài, XP, chuỗi và đổi bộ số liệu mới cho ${label}?`)) {
+        stopTimer();
+        store = createDefaultStore(grade);
+        saveStore();
+        renderLobby();
+      }
+    });
+
+    initAccountAndLeaderboardUI();
+    currentScreen = "home";
+    updateHud();
+    if (currentUser && store.activeTopicId && findTopicConfig(store.activeTopicId)) {
+      openTopic(store.activeTopicId);
+    } else {
+      store.activeTopicId = null;
+      renderLobby();
+    }
+  </script>
+</body>
+</html>
